@@ -21,8 +21,20 @@ Kök dizindeki [`index.html`](index.html) tüm demoları gösteren vitrin sayfas
 ## Teknik
 
 - Her site **tek dosya** (`index.html` içinde HTML + CSS + JS). Kütüphane, derleme, sunucu yok.
-- Mobil uyumlu, hızlı. Dışarıya tek bağımlılık: Google Maps gömme (berber, kafe, oto)
-  ve kafe demosundaki QR kodu için `api.qrserver.com`.
+- Mobil uyumlu, hızlı. Dış bağımlılıklar: Google Fonts, Google Maps gömme (berber, kafe, oto),
+  kafe demosundaki QR kodu için `api.qrserver.com` ve demo fotoğrafları için Unsplash.
+- Her demonun kendi yazı tipi eşleşmesi var:
+
+  | Demo | Başlık fontu | Metin fontu | Hava |
+  |---|---|---|---|
+  | Berber | Fraunces (serif) | Manrope | Klasik, lüks, siyah-altın |
+  | Kafe | Instrument Serif | DM Sans | Sıcak, editoryal, krem-yeşil |
+  | Oto | Space Grotesk | Inter | Koyu, teknik, mavi |
+  | Usta | Bricolage Grotesque | Inter | Güven veren, turuncu-lacivert |
+
+- **Fotoğraflar:** Demolardaki fotoğraflar [Unsplash](https://unsplash.com/license)'ten, ticari kullanıma
+  ücretsiz açık örnek görsellerdir. Gerçek müşteri sitesinde **müşterinin kendi fotoğrafları** kullanılmalı
+  (dükkânın kendisi, gerçek işler). Stok fotoğraf müşterinin dükkânıymış gibi sunulmamalı.
 - Formların arka ucu yok: form doldurulunca mesaj **WhatsApp'ta hazır açılır**
   (oto demosunda ayrıca e-posta seçeneği var). Bu yüzden barındırma bedava kalır.
 

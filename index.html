@@ -5,21 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Esnaf İçin Hazır Site Şablonları — Demolar</title>
 <meta name="description" content="Berber, kafe, oto yıkama ve usta için mobil uyumlu, hızlı, hazır web sitesi şablonları.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#0f1115;color:#e9ecf2;line-height:1.55}
+  body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#0f1115;color:#e9ecf2;line-height:1.55}
   .kap{width:min(1100px,92%);margin:auto}
   header{padding:80px 0 40px}
-  h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;max-width:20ch}
+  h1{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(2.4rem,6vw,4.4rem);line-height:1;letter-spacing:-.04em;max-width:18ch}
   header p{color:#a9b0bf;margin-top:16px;max-width:60ch;font-size:1.1rem}
   .ozellik{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
   .ozellik span{background:#1b1f27;border:1px solid #2a303b;padding:7px 14px;border-radius:999px;font-size:.9rem;color:#cdd3de}
   .demolar{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;padding:20px 0 80px}
   .demo{display:flex;flex-direction:column;background:#171a21;border:1px solid #262b35;border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
   .demo:hover{transform:translateY(-4px);border-color:#3a4252}
-  .demo .ust{aspect-ratio:16/10;display:grid;place-items:center;font-size:4rem}
+  .demo .ust{aspect-ratio:16/10;background-size:cover;background-position:center;transition:transform .5s}
+  .demo:hover .ust{transform:scale(1.04)}
   .demo .ic{padding:18px 20px 22px}
-  .demo b{font-size:1.15rem}
+  .demo b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.3rem;letter-spacing:-.02em}
   .demo p{color:#a9b0bf;font-size:.93rem;margin-top:6px}
   .demo i{display:inline-block;margin-top:14px;font-style:normal;font-weight:700;font-size:.92rem}
   footer{border-top:1px solid #222731;padding:28px 0 40px;color:#7d8596;font-size:.9rem}
@@ -37,19 +40,19 @@
 
 <main class="kap demolar">
   <a class="demo" href="berber/">
-    <div class="ust" style="background:linear-gradient(135deg,#141414,#c9a24b)">💈</div>
+    <div class="ust" style="background-image:url(https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=800&q=70&auto=format&fit=crop)"></div>
     <div class="ic"><b>Berber / Kuaför</b><p>Hizmet ve fiyat listesi, WhatsApp randevu formu, açık/kapalı durumu, harita.</p><i style="color:#c9a24b">Demoyu aç →</i></div>
   </a>
   <a class="demo" href="kafe/">
-    <div class="ust" style="background:linear-gradient(135deg,#3f7d58,#f2c14e)">☕</div>
+    <div class="ust" style="background-image:url(https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=70&auto=format&fit=crop)"></div>
     <div class="ic"><b>Kafe / Restoran</b><p>Aramalı QR menü, masa QR kodu, galeri, rezervasyon, konum.</p><i style="color:#f2c14e">Demoyu aç →</i></div>
   </a>
   <a class="demo" href="oto/">
-    <div class="ust" style="background:linear-gradient(135deg,#0d1424,#1e6bff)">🚗</div>
+    <div class="ust" style="background-image:url(https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=800&q=70&auto=format&fit=crop)"></div>
     <div class="ic"><b>Oto Yıkama / Servis</b><p>Araç tipine göre paket fiyatları, ek hizmetler, fiyat hesaplayan teklif formu.</p><i style="color:#5b93ff">Demoyu aç →</i></div>
   </a>
   <a class="demo" href="usta/">
-    <div class="ust" style="background:linear-gradient(135deg,#1c2333,#ff7a00)">🔧</div>
+    <div class="ust" style="background-image:url(https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800&q=70&auto=format&fit=crop)"></div>
     <div class="ic"><b>Usta (Tesisat / Elektrik)</b><p>Hızlı arama çubuğu, hizmet listesi, bölgeler, sık sorulan sorular.</p><i style="color:#ff9a3d">Demoyu aç →</i></div>
   </a>
 </main>

@@ -5,86 +5,144 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Limon Ağacı Kafe — Demo</title>
 <meta name="description" content="Kafe / restoran için hazır site şablonu: QR menü, galeri, konum ve iletişim.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ana:#3f7d58;     /* SITE.renkler.ana */
-    --vurgu:#f2c14e;   /* SITE.renkler.vurgu */
-    --zemin:#fbf8f2;
-    --yazi:#2a2a2a;
-    --soluk:#777;
-    --r:16px;
+    --ana:#2f5d46;     /* SITE.renkler.ana */
+    --vurgu:#e0a83a;   /* SITE.renkler.vurgu */
+    --zemin:#f6f1e7;
+    --kart:#fffdf8;
+    --yazi:#23201b;
+    --soluk:#7c756a;
+    --cizgi:#23201b1a;
+    --serif:"Instrument Serif",Georgia,serif;
+    --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--zemin);color:var(--yazi);line-height:1.55}
-  a{color:inherit}
-  .kap{width:min(1100px,92%);margin:auto}
-  .demo-rozet{position:fixed;top:12px;right:-38px;z-index:99;background:#e63946;color:#fff;font:700 12px/1 system-ui;letter-spacing:.15em;padding:7px 44px;transform:rotate(45deg);box-shadow:0 2px 8px #0004;pointer-events:none}
-  @media(max-width:900px){header .kap{padding-right:40px}}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{font-family:var(--sans);background:var(--zemin);color:var(--yazi);line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .kap{width:min(1200px,90%);margin:auto}
+  .demo-rozet{position:fixed;top:14px;right:-40px;z-index:99;background:#e63946;color:#fff;font:700 11px/1 var(--sans);letter-spacing:.2em;padding:7px 46px;transform:rotate(45deg);box-shadow:0 2px 10px #0004;pointer-events:none}
 
-  header{background:#fff;border-bottom:1px solid #0001;position:sticky;top:0;z-index:50}
-  header .kap{display:flex;align-items:center;justify-content:space-between;height:62px}
-  .logo{font-weight:800;font-size:1.2rem;text-decoration:none;color:var(--ana)}
-  nav{display:flex;gap:18px}
-  nav a{text-decoration:none;font-size:.95rem;opacity:.8}
-  nav a:hover{opacity:1;color:var(--ana)}
-  @media(max-width:640px){nav a:not(.menu-link){display:none}}
+  header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--zemin) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--cizgi)}
+  header .kap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+  @media(max-width:900px){header .kap{padding-right:34px}}
+  .logo{font-family:var(--serif);font-size:1.7rem;color:var(--ana);line-height:1}
+  .logo i{color:var(--vurgu)}
+  nav{display:flex;gap:30px;font-size:.93rem;font-weight:500}
+  nav a{opacity:.7;transition:opacity .2s}
+  nav a:hover{opacity:1}
+  @media(max-width:760px){nav a:not(.menu-link){display:none}}
 
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:1rem}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 26px;border-radius:999px;font-weight:600;font-size:.95rem;border:0;cursor:pointer;transition:transform .2s,background .2s;font-family:var(--sans)}
+  .btn:hover{transform:translateY(-2px)}
   .btn-ana{background:var(--ana);color:#fff}
-  .btn-vurgu{background:var(--vurgu);color:#222}
+  .btn-cizgi{border:1px solid var(--yazi);color:var(--yazi)}
+  .btn-cizgi:hover{background:var(--yazi);color:var(--zemin)}
 
-  .hero{padding:80px 0;background:linear-gradient(135deg,color-mix(in srgb,var(--ana) 14%,#fff),var(--zemin))}
-  .hero .kap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
-  @media(max-width:820px){.hero .kap{grid-template-columns:1fr}}
-  .hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;color:var(--ana)}
-  .hero p{margin:16px 0 26px;font-size:1.1rem;max-width:44ch;color:#444}
-  .hero .butonlar{display:flex;gap:12px;flex-wrap:wrap}
-  .hero-gorsel{aspect-ratio:1;border-radius:40% 60% 55% 45%/50% 45% 55% 50%;background:radial-gradient(circle at 30% 30%,var(--vurgu),color-mix(in srgb,var(--ana) 70%,#000));display:grid;place-items:center;font-size:7rem;box-shadow:0 20px 50px #0002}
+  /* ---------- Hero ---------- */
+  .hero{padding:70px 0 100px}
+  .hero .kap{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+  @media(max-width:900px){.hero .kap{grid-template-columns:1fr;gap:40px}.hero{padding:40px 0 70px}}
+  .kas{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ana)}
+  .kas::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--vurgu)}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(3.2rem,8.5vw,7rem);line-height:.92;letter-spacing:-.02em;margin:22px 0 26px;color:var(--ana)}
+  .hero h1 em{color:var(--vurgu)}
+  .hero p{font-size:1.15rem;color:var(--soluk);max-width:42ch}
+  .hero .butonlar{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+  .hero-gorsel{position:relative}
+  .hero-gorsel img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 28px 28px}
+  .hero-rozet{position:absolute;left:-30px;bottom:50px;background:var(--kart);padding:18px 22px;border-radius:18px;box-shadow:0 20px 50px -20px #0004;display:flex;gap:14px;align-items:center}
+  @media(max-width:900px){.hero-rozet{left:14px}}
+  .hero-rozet b{display:block;font-size:.95rem}
+  .hero-rozet small{color:var(--soluk)}
+  .hero-rozet span{font-size:1.8rem}
+  .hero-daire{position:absolute;right:-24px;top:30px;width:120px;height:120px;border-radius:50%;background:var(--vurgu);color:var(--yazi);display:grid;place-items:center;text-align:center;font-family:var(--serif);font-size:1.25rem;line-height:1.05;transform:rotate(-10deg)}
+  @media(max-width:900px){.hero-daire{right:10px;width:100px;height:100px;font-size:1.05rem}}
 
-  section{padding:70px 0}
-  h2{font-size:clamp(1.6rem,3.4vw,2.2rem);color:var(--ana);margin-bottom:6px}
-  .alt{color:var(--soluk);margin-bottom:28px}
+  section{padding:110px 0}
+  @media(max-width:700px){section{padding:70px 0}}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,6vw,4.6rem);line-height:.95;letter-spacing:-.02em;color:var(--ana);margin:16px 0 16px}
+  h2 em{color:var(--vurgu)}
+  .giris{color:var(--soluk);max-width:50ch;font-size:1.05rem}
+  .ortala{text-align:center}
+  .ortala .giris{margin:auto}
 
-  /* ---- QR MENÜ ---- */
-  .kategoriler{position:sticky;top:62px;z-index:40;background:var(--zemin);display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+  /* ---------- Öne çıkanlar ---------- */
+  .onecikan{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+  @media(max-width:800px){.onecikan{grid-template-columns:1fr}}
+  .onecikan article{background:var(--kart);border-radius:24px;overflow:hidden;transition:transform .3s}
+  .onecikan article:hover{transform:translateY(-6px)}
+  .onecikan img{aspect-ratio:4/3;object-fit:cover;width:100%}
+  .onecikan div{padding:22px 24px 26px}
+  .onecikan h3{font-family:var(--serif);font-weight:400;font-size:1.8rem;line-height:1.1}
+  .onecikan p{color:var(--soluk);font-size:.95rem;margin-top:6px}
+
+  /* ---------- QR MENÜ ---------- */
+  .menu-bolum{background:var(--ana);color:#fff;border-radius:40px;margin:0 2.5%}
+  @media(max-width:700px){.menu-bolum{border-radius:24px;margin:0 2%}}
+  .menu-bolum h2{color:#fff}
+  .menu-bolum .giris{color:#ffffffaa}
+  .menu-ust{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:36px}
+  .ara{width:min(360px,100%);padding:14px 20px;border-radius:999px;border:1px solid #ffffff40;background:#ffffff14;color:#fff;font:inherit;outline:none}
+  .ara::placeholder{color:#ffffff99}
+  .kategoriler{position:sticky;top:72px;z-index:40;display:flex;gap:8px;overflow-x:auto;padding:14px 0;scrollbar-width:none;background:var(--ana)}
   .kategoriler::-webkit-scrollbar{display:none}
-  .kategoriler button{flex:none;border:1px solid #0002;background:#fff;padding:8px 16px;border-radius:999px;font:inherit;font-size:.92rem;cursor:pointer}
-  .kategoriler button.aktif{background:var(--ana);color:#fff;border-color:var(--ana)}
-  .ara{width:100%;padding:12px 16px;border-radius:12px;border:1px solid #0002;font:inherit;margin-bottom:6px}
-  .menu-grup{margin-top:26px}
-  .menu-grup h3{font-size:1.25rem;margin-bottom:10px;display:flex;align-items:center;gap:8px}
-  .urun{display:flex;justify-content:space-between;gap:16px;background:#fff;padding:14px 16px;border-radius:12px;margin-bottom:8px;box-shadow:0 1px 2px #0001}
-  .urun b{display:block}
-  .urun small{color:var(--soluk)}
-  .urun .fiyat{font-weight:800;color:var(--ana);white-space:nowrap}
-  .etiket{display:inline-block;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--vurgu);color:#222;margin-left:6px;vertical-align:middle}
-  .bos{color:var(--soluk);padding:20px 0}
+  .kategoriler button{flex:none;border:1px solid #ffffff40;background:transparent;color:#fff;padding:9px 18px;border-radius:999px;font:500 .92rem var(--sans);cursor:pointer;transition:background .2s}
+  .kategoriler button.aktif{background:var(--vurgu);color:var(--yazi);border-color:var(--vurgu)}
+  .menu-grup{margin-top:40px}
+  .menu-grup h3{font-family:var(--serif);font-weight:400;font-size:2.2rem;margin-bottom:8px;color:var(--vurgu)}
+  .urunler{display:grid;grid-template-columns:1fr 1fr;gap:0 60px}
+  @media(max-width:760px){.urunler{grid-template-columns:1fr}}
+  .urun{padding:18px 0;border-bottom:1px solid #ffffff1f}
+  .urun .ust{display:flex;align-items:baseline;gap:12px}
+  .urun b{font-weight:600;font-size:1.05rem}
+  .urun .nokta{flex:1;border-bottom:1px dotted #ffffff45;transform:translateY(-5px)}
+  .urun .fiyat{font-weight:700;white-space:nowrap}
+  .urun small{color:#ffffff99;display:block;margin-top:2px}
+  .etiket{display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--vurgu);color:var(--yazi);margin-left:8px;vertical-align:middle}
+  .bos{color:#ffffffaa;padding:30px 0}
 
-  /* ---- GALERİ ---- */
-  .galeri{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-  .galeri figure{aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;position:relative;display:grid;place-items:center;font-size:3.5rem;cursor:zoom-in}
-  .galeri figure img{width:100%;height:100%;object-fit:cover}
-  .galeri figcaption{position:absolute;left:0;right:0;bottom:0;padding:10px 12px;font-size:.85rem;color:#fff;background:linear-gradient(transparent,#0009)}
-  .lightbox{position:fixed;inset:0;background:#000d;z-index:200;display:none;place-items:center;padding:20px}
+  /* ---------- GALERİ ---------- */
+  .galeri{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:14px;margin-top:50px}
+  .galeri figure{border-radius:20px;overflow:hidden;position:relative;cursor:zoom-in}
+  .galeri figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+  .galeri img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .galeri figure:hover img{transform:scale(1.05)}
+  .galeri figcaption{position:absolute;left:14px;bottom:14px;background:var(--kart);color:var(--yazi);font-size:.8rem;font-weight:600;padding:6px 12px;border-radius:999px}
+  @media(max-width:760px){.galeri{grid-template-columns:1fr 1fr;grid-auto-rows:150px}}
+  .lightbox{position:fixed;inset:0;background:#000e;z-index:200;display:none;place-items:center;padding:24px;cursor:zoom-out}
   .lightbox.acik{display:grid}
-  .lightbox div{max-width:900px;width:100%;aspect-ratio:4/3;border-radius:var(--r);display:grid;place-items:center;font-size:8rem;overflow:hidden}
-  .lightbox img{width:100%;height:100%;object-fit:contain}
+  .lightbox img{max-width:min(1100px,100%);max-height:88vh;border-radius:14px}
 
-  .iki{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-  @media(max-width:820px){.iki{grid-template-columns:1fr}}
-  .kart{background:#fff;border-radius:var(--r);padding:24px;box-shadow:0 1px 3px #0001}
-  .kart p{margin:8px 0}
-  .harita{border:0;width:100%;min-height:320px;height:100%;border-radius:var(--r)}
-  .qr{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:18px;padding-top:18px;border-top:1px dashed #0002}
-  .qr img{width:120px;height:120px;background:#fff;padding:6px;border-radius:10px;border:1px solid #0001}
-  .qr small{color:var(--soluk);display:block;max-width:30ch}
+  /* ---------- Ziyaret ---------- */
+  .ziyaret{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:900px){.ziyaret{grid-template-columns:1fr}}
+  .kart{background:var(--kart);border-radius:28px;padding:44px}
+  @media(max-width:600px){.kart{padding:28px}}
+  .bilgi{display:grid;gap:22px;margin:30px 0}
+  .bilgi small{display:block;font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--soluk);margin-bottom:2px}
+  .bilgi span,.bilgi a{font-size:1.1rem}
+  .harita{border:0;width:100%;height:100%;min-height:380px;border-radius:28px;background:#e8e1d3}
+  .qr{display:flex;gap:22px;align-items:center;margin-top:30px;padding:22px;border-radius:20px;background:var(--zemin)}
+  .qr img{width:108px;height:108px;background:#fff;padding:8px;border-radius:12px;flex:none}
+  .qr small{color:var(--soluk);display:block;margin-top:4px}
 
-  footer{text-align:center;padding:30px 0 40px;color:var(--soluk);font-size:.9rem}
+  footer{padding:60px 0 40px;text-align:center}
+  footer .logo{font-size:3rem;display:block;margin-bottom:10px}
+  footer p{color:var(--soluk);font-size:.9rem}
 
-  /* QR'dan gelen ziyaretçi: sadece menü görünür (adres sonuna ?menu eklenir) */
-  body.sadece-menu .hero, body.sadece-menu #galeri, body.sadece-menu #iletisim, body.sadece-menu nav{display:none}
-  body.sadece-menu #menu{padding-top:20px}
+  .belir{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+  .belir.gorundu{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}.belir{opacity:1;transform:none}}
+
+  /* QR'dan gelen ziyaretçi: sadece menü (adres sonuna ?menu eklenir) */
+  body.sadece-menu .hero,body.sadece-menu #onecikan,body.sadece-menu #galeri,body.sadece-menu #iletisim,body.sadece-menu nav a:not(.menu-link){display:none}
+  body.sadece-menu .menu-bolum{margin:14px 2%;}
 </style>
 </head>
 <body>
@@ -92,91 +150,125 @@
 
 <header>
   <div class="kap">
-    <a class="logo" href="./" data-alan="ad"></a>
+    <a class="logo" href="./" data-alan="logoHtml"></a>
     <nav>
       <a class="menu-link" href="#menu">Menü</a>
       <a href="#galeri">Galeri</a>
-      <a href="#iletisim">İletişim</a>
+      <a href="#iletisim">Ziyaret</a>
     </nav>
   </div>
 </header>
 
 <section class="hero">
   <div class="kap">
-    <div>
-      <h1 data-alan="slogan"></h1>
+    <div class="belir">
+      <span class="kas" data-alan="ustYazi"></span>
+      <h1 data-alan="sloganHtml"></h1>
       <p data-alan="aciklama"></p>
       <div class="butonlar">
-        <a class="btn btn-ana" href="#menu">Menüyü Gör</a>
-        <a class="btn btn-vurgu" data-wa="Merhaba, rezervasyon yapmak istiyorum.">Rezervasyon</a>
+        <a class="btn btn-ana" href="#menu">Menüyü Gör →</a>
+        <a class="btn btn-cizgi" data-wa="Merhaba, rezervasyon yapmak istiyorum.">Rezervasyon</a>
       </div>
     </div>
-    <div class="hero-gorsel" data-alan="emoji"></div>
+    <div class="hero-gorsel belir">
+      <img id="heroFoto" alt="Kafe">
+      <div class="hero-daire" data-alan="daireHtml"></div>
+      <div class="hero-rozet"><span>🕘</span><div><b data-alan="saatler"></b><small data-alan="semt"></small></div></div>
+    </div>
   </div>
 </section>
 
-<section id="menu">
+<section id="onecikan" style="padding-top:0">
   <div class="kap">
-    <h2>Menü</h2>
-    <p class="alt" id="menuAlt">Fiyatlara KDV dahildir.</p>
-    <input class="ara" id="ara" type="search" placeholder="Menüde ara… (örn: latte)">
+    <div class="ortala belir"><span class="kas">Favoriler</span><h2>Sevilenler, <em>her gün taze.</em></h2></div>
+    <div class="onecikan belir" id="onecikanlar"></div>
+  </div>
+</section>
+
+<section id="menu" class="menu-bolum">
+  <div class="kap">
+    <div class="menu-ust">
+      <div><span class="kas" style="color:#fff">QR Menü</span><h2>Menü</h2><p class="giris" id="menuAlt">Fiyatlara KDV dahildir.</p></div>
+      <input class="ara" id="ara" type="search" placeholder="Menüde ara… (örn: latte)">
+    </div>
     <div class="kategoriler" id="kategoriler"></div>
     <div id="menuIcerik"></div>
   </div>
 </section>
 
-<section id="galeri" style="background:#fff">
+<section id="galeri">
   <div class="kap">
-    <h2>Galeri</h2>
-    <p class="alt">Mekânımızdan kareler.</p>
-    <div class="galeri" id="galeriIcerik"></div>
+    <div class="ortala belir"><span class="kas">Galeri</span><h2>Mekânımızdan <em>kareler</em></h2></div>
+    <div class="galeri belir" id="galeriIcerik"></div>
   </div>
 </section>
 
-<section id="iletisim">
-  <div class="kap iki">
+<section id="iletisim" style="padding-top:0">
+  <div class="kap ziyaret belir">
     <div class="kart">
-      <h2>İletişim</h2>
-      <p>📍 <span data-alan="adres"></span></p>
-      <p>📞 <a data-tel><span data-alan="telefon"></span></a></p>
-      <p>🕘 <span data-alan="saatler"></span></p>
-      <p style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+      <span class="kas">Ziyaret</span>
+      <h2>Bir kahveye <em>bekleriz.</em></h2>
+      <div class="bilgi">
+        <div><small>Adres</small><span data-alan="adres"></span></div>
+        <div><small>Saatler</small><span data-alan="saatler"></span></div>
+        <div><small>Telefon</small><a data-tel><span data-alan="telefon"></span></a></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
         <a class="btn btn-ana" data-wa="Merhaba!">WhatsApp</a>
-        <a class="btn btn-vurgu" id="yolTarifi" target="_blank" rel="noopener">Yol Tarifi</a>
-      </p>
+        <a class="btn btn-cizgi" id="yolTarifi" target="_blank" rel="noopener">Yol Tarifi ↗</a>
+      </div>
       <div class="qr">
         <img id="qrKod" alt="Menü QR kodu" loading="lazy">
-        <div><b>Masa QR kodu</b><small>Bu kodu yazdırıp masalara koyun. Okutan müşteri doğrudan menüyü görür.</small></div>
+        <div><b>Masa QR kodu</b><small>Yazdırıp masalara koyun. Okutan misafir doğrudan menüyü görür.</small></div>
       </div>
     </div>
     <iframe class="harita" id="harita" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Konum"></iframe>
   </div>
 </section>
 
-<footer>© <span id="yil"></span> <span data-alan="ad"></span> · Bu bir demo sitedir, bilgiler örnektir.</footer>
+<footer>
+  <div class="kap">
+    <a class="logo" href="./" data-alan="logoHtml"></a>
+    <p>© <span id="yil"></span> <span data-alan="ad"></span> · Bu bir demo sitedir, bilgiler örnektir.</p>
+  </div>
+</footer>
 
-<div class="lightbox" id="lightbox"><div></div></div>
+<div class="lightbox" id="lightbox"><img alt=""></div>
 
 <script>
 /* =========================================================
    MÜŞTERİYE GÖRE SADECE BU BÖLÜMÜ DEĞİŞTİRİN
    ========================================================= */
+const U = (id,w=900) => `https://images.unsplash.com/photo-${id}?w=${w}&q=75&auto=format&fit=crop`; // Unsplash örnek görselleri
+
 const SITE = {
   ad: "Limon Ağacı Kafe",
-  emoji: "☕",
-  slogan: "Taze kahve, ev yapımı lezzetler.",
+  logoHtml: "Limon <i>Ağacı</i>",
+  ustYazi: "Kahve · Kahvaltı · Tatlı",
+  sloganHtml: "Taze kahve, <em>ev yapımı</em> lezzetler.",
   aciklama: "Güne güzel bir kahveyle başlayın. Kahvaltı, tatlı ve sıcak içecekler her gün taze hazırlanır.",
+  daireHtml: "Her gün<br>taze",
   telefon: "0500 000 00 00",
   whatsapp: "905000000000",
+  semt: "Moda, Kadıköy",
   adres: "Örnek Cad. Demo Sk. No:5, Moda / İstanbul",
   haritaSorgu: "Moda Sahili, Kadıköy",
   saatler: "Her gün 08:00 – 23:00",
-  renkler: { ana: "#3f7d58", vurgu: "#f2c14e" },
+  renkler: { ana: "#2f5d46", vurgu: "#e0a83a" },
   paraBirimi: "₺",
+
+  // Fotoğraflar: müşterinin kendi fotoğraflarıyla değiştirin (örn: "foto/salon.jpg")
+  heroFoto: U("1554118811-1e0d58224f24", 1200),
+
+  onecikanlar: [
+    { ad: "Latte", aciklama: "Taze çekilmiş çekirdek, ipeksi süt köpüğü.", foto: U("1509042239860-f550ce710b93", 700) },
+    { ad: "Serpme Kahvaltı", aciklama: "Pazar günleri, iki kişilik bol çeşit.", foto: U("1533089860892-a7c6f0a88666", 700) },
+    { ad: "Demleme Kahve", aciklama: "Filtre ve V60 ile, günün çekirdeği.", foto: U("1442512595331-e89e73853f31", 700) },
+  ],
 
   // etiket: "Yeni", "Vegan", "Acı" gibi kısa bir not (isteğe bağlı)
   menu: [
-    { kategori: "Kahveler", emoji: "☕", urunler: [
+    { kategori: "Kahveler", urunler: [
       { ad: "Espresso", fiyat: 90, aciklama: "Tek shot" },
       { ad: "Americano", fiyat: 110 },
       { ad: "Latte", fiyat: 130, aciklama: "Yulaf sütü seçeneğiyle" },
@@ -184,37 +276,35 @@ const SITE = {
       { ad: "Türk Kahvesi", fiyat: 95, aciklama: "Lokum ile" },
       { ad: "Soğuk Demleme", fiyat: 140, etiket: "Yeni" },
     ]},
-    { kategori: "Sıcak İçecekler", emoji: "🍵", urunler: [
+    { kategori: "Sıcak İçecekler", urunler: [
       { ad: "Demlik Çay (2 kişilik)", fiyat: 120 },
       { ad: "Sıcak Çikolata", fiyat: 130 },
       { ad: "Salep", fiyat: 120, aciklama: "Tarçınlı" },
     ]},
-    { kategori: "Kahvaltı", emoji: "🍳", urunler: [
+    { kategori: "Kahvaltı", urunler: [
       { ad: "Serpme Kahvaltı (2 kişilik)", fiyat: 850, aciklama: "Pazar günleri 09:00–14:00" },
       { ad: "Menemen", fiyat: 220 },
       { ad: "Avokadolu Tost", fiyat: 260, etiket: "Vegan" },
     ]},
-    { kategori: "Tatlılar", emoji: "🍰", urunler: [
+    { kategori: "Tatlılar", urunler: [
       { ad: "San Sebastian Cheesecake", fiyat: 210 },
       { ad: "Brownie", fiyat: 170, aciklama: "Dondurma ile" },
       { ad: "Limonlu Tart", fiyat: 180 },
     ]},
-    { kategori: "Soğuk İçecekler", emoji: "🧊", urunler: [
+    { kategori: "Soğuk İçecekler", urunler: [
       { ad: "Ev Yapımı Limonata", fiyat: 120 },
       { ad: "Ice Latte", fiyat: 140 },
       { ad: "Su", fiyat: 30 },
     ]},
   ],
 
-  // Galeri: gorsel alanına fotoğraf adresi yazın (örn: "foto/salon.jpg").
-  // Boş bırakılırsa renkli bir yer tutucu gösterilir.
+  // Galeri en iyi 5 fotoğrafla görünür
   galeri: [
-    { baslik: "Bahçe", emoji: "🌿", gorsel: "" },
-    { baslik: "Kahve barı", emoji: "☕", gorsel: "" },
-    { baslik: "Kahvaltı", emoji: "🍳", gorsel: "" },
-    { baslik: "Tatlılar", emoji: "🍰", gorsel: "" },
-    { baslik: "İç salon", emoji: "🪴", gorsel: "" },
-    { baslik: "Akşam", emoji: "🌙", gorsel: "" },
+    { baslik: "Bahçe", foto: U("1600093463592-8e36ae95ef56", 1100) },
+    { baslik: "Kahve barı", foto: U("1453614512568-c4024d13c247") },
+    { baslik: "Latte art", foto: U("1495474472287-4d71bcdd2085") },
+    { baslik: "Tatlılar", foto: U("1551024601-bec78aea704b") },
+    { baslik: "Akşam", foto: U("1501339847302-ac426a4a7cbb") },
   ],
 
   // İSTEĞE BAĞLI: Google Sheets menüsü ("Web'de yayınla > CSV" bağlantısı)
@@ -227,8 +317,6 @@ const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const para=n=>isNaN(+n)?n:`${Number(n).toLocaleString("tr-TR")} ${SITE.paraBirimi}`;
 const waLink=m=>`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(m)}`;
-const kok=document.documentElement.style;
-const renkler=["#f2c14e","#3f7d58","#e07a5f","#81b29a","#3d405b","#f4a261"];
 let aktifKategori="Tümü";
 
 function csvOku(metin){
@@ -250,7 +338,7 @@ function tablodanMenu(satirlar){
   const gruplar=new Map();
   satirlar.filter(r=>r.ad).forEach(r=>{
     const k=r.kategori||"Diğer";
-    if(!gruplar.has(k)) gruplar.set(k,{kategori:k,emoji:(SITE.menu.find(m=>m.kategori===k)||{}).emoji||"🍽️",urunler:[]});
+    if(!gruplar.has(k)) gruplar.set(k,{kategori:k,urunler:[]});
     gruplar.get(k).urunler.push(r);
   });
   return [...gruplar.values()];
@@ -265,19 +353,12 @@ function menuCiz(){
     .map(g=>{
       const urunler=g.urunler.filter(u=>!q||(u.ad+" "+(u.aciklama||"")).toLocaleLowerCase("tr").includes(q));
       if(!urunler.length) return "";
-      return `<div class="menu-grup"><h3>${g.emoji||""} ${esc(g.kategori)}</h3>${urunler.map(u=>`
-        <div class="urun"><div><b>${esc(u.ad)}${u.etiket?`<span class="etiket">${esc(u.etiket)}</span>`:""}</b>
-        ${u.aciklama?`<small>${esc(u.aciklama)}</small>`:""}</div><span class="fiyat">${esc(para(u.fiyat))}</span></div>`).join("")}</div>`;
+      return `<div class="menu-grup"><h3>${esc(g.kategori)}</h3><div class="urunler">${urunler.map(u=>`
+        <div class="urun"><div class="ust"><b>${esc(u.ad)}${u.etiket?`<span class="etiket">${esc(u.etiket)}</span>`:""}</b>
+        <span class="nokta"></span><span class="fiyat">${esc(para(u.fiyat))}</span></div>
+        ${u.aciklama?`<small>${esc(u.aciklama)}</small>`:""}</div>`).join("")}</div></div>`;
     }).join("");
   $("#menuIcerik").innerHTML=html||`<p class="bos">Aramanıza uygun ürün bulunamadı.</p>`;
-}
-
-function galeriCiz(){
-  $("#galeriIcerik").innerHTML=SITE.galeri.map((g,i)=>{
-    const ic=g.gorsel?`<img src="${esc(g.gorsel)}" alt="${esc(g.baslik)}" loading="lazy">`:g.emoji;
-    const zemin=g.gorsel?"#eee":`linear-gradient(135deg,${renkler[i%6]},${renkler[(i+2)%6]})`;
-    return `<figure data-i="${i}" style="background:${zemin}">${ic}<figcaption>${esc(g.baslik)}</figcaption></figure>`;
-  }).join("");
 }
 
 $("#kategoriler").addEventListener("click",e=>{
@@ -287,19 +368,22 @@ $("#kategoriler").addEventListener("click",e=>{
 $("#ara").addEventListener("input",menuCiz);
 $("#galeriIcerik").addEventListener("click",e=>{
   const f=e.target.closest("figure"); if(!f) return;
-  const g=SITE.galeri[f.dataset.i], kutu=$("#lightbox div");
-  kutu.style.background=f.style.background;
-  kutu.innerHTML=g.gorsel?`<img src="${esc(g.gorsel)}" alt="${esc(g.baslik)}">`:g.emoji;
+  const g=SITE.galeri[f.dataset.i];
+  $("#lightbox img").src=g.foto.replace(/w=\d+/,"w=1600"); $("#lightbox img").alt=g.baslik;
   $("#lightbox").classList.add("acik");
 });
 $("#lightbox").addEventListener("click",()=>$("#lightbox").classList.remove("acik"));
 
 function baslat(){
-  kok.setProperty("--ana",SITE.renkler.ana); kok.setProperty("--vurgu",SITE.renkler.vurgu);
+  const k=document.documentElement.style;
+  k.setProperty("--ana",SITE.renkler.ana); k.setProperty("--vurgu",SITE.renkler.vurgu);
   document.title=SITE.ad;
-  $$("[data-alan]").forEach(el=>el.textContent=SITE[el.dataset.alan]);
+  $$("[data-alan]").forEach(el=>{const a=el.dataset.alan; a.endsWith("Html")?el.innerHTML=SITE[a]:el.textContent=SITE[a]});
   $$("[data-wa]").forEach(a=>{a.href=waLink(a.dataset.wa);a.target="_blank";a.rel="noopener"});
   $$("[data-tel]").forEach(a=>a.href="tel:+"+SITE.whatsapp);
+  $("#heroFoto").src=SITE.heroFoto;
+  $("#onecikanlar").innerHTML=SITE.onecikanlar.map(o=>`<article><img src="${esc(o.foto)}" alt="${esc(o.ad)}" loading="lazy"><div><h3>${esc(o.ad)}</h3><p>${esc(o.aciklama)}</p></div></article>`).join("");
+  $("#galeriIcerik").innerHTML=SITE.galeri.map((g,i)=>`<figure data-i="${i}"><img src="${esc(g.foto)}" alt="${esc(g.baslik)}" loading="lazy"><figcaption>${esc(g.baslik)}</figcaption></figure>`).join("");
   const q=encodeURIComponent(SITE.haritaSorgu);
   $("#harita").src=`https://www.google.com/maps?q=${q}&output=embed`;
   $("#yolTarifi").href=`https://www.google.com/maps/dir/?api=1&destination=${q}`;
@@ -308,15 +392,18 @@ function baslat(){
   // Masa QR kodu: sitenin adresi + ?menu  (ücretsiz QR servisi ile)
   const menuUrl=location.origin+location.pathname+"?menu";
   $("#qrKod").src=`https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=0&data=${encodeURIComponent(menuUrl)}`;
-  if(new URLSearchParams(location.search).has("menu")){document.body.classList.add("sadece-menu")}
+  if(new URLSearchParams(location.search).has("menu")) document.body.classList.add("sadece-menu");
 
-  menuCiz(); galeriCiz();
+  menuCiz();
   if(SITE.sheetCsv){
     fetch(SITE.sheetCsv).then(r=>r.text()).then(t=>{
       const m=tablodanMenu(csvOku(t)); if(m.length){SITE.menu=m;menuCiz()}
     }).catch(()=>{});
   }
 }
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("gorundu");io.unobserve(e.target)}}),{threshold:.1});
+$$(".belir").forEach(el=>io.observe(el));
 baslat();
 </script>
 </body>
