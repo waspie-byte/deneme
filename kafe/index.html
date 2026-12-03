@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limon Ağacı Kafe — Demo</title>
+<meta name="description" content="Kafe / restoran için hazır site şablonu: QR menü, galeri, konum ve iletişim.">
+<style>
+  :root{
+    --ana:#3f7d58;     /* SITE.renkler.ana */
+    --vurgu:#f2c14e;   /* SITE.renkler.vurgu */
+    --zemin:#fbf8f2;
+    --yazi:#2a2a2a;
+    --soluk:#777;
+    --r:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--zemin);color:var(--yazi);line-height:1.55}
+  a{color:inherit}
+  .kap{width:min(1100px,92%);margin:auto}
+  .demo-rozet{position:fixed;top:12px;right:-38px;z-index:99;background:#e63946;color:#fff;font:700 12px/1 system-ui;letter-spacing:.15em;padding:7px 44px;transform:rotate(45deg);box-shadow:0 2px 8px #0004;pointer-events:none}
+  @media(max-width:900px){header .kap{padding-right:40px}}
+
+  header{background:#fff;border-bottom:1px solid #0001;position:sticky;top:0;z-index:50}
+  header .kap{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{font-weight:800;font-size:1.2rem;text-decoration:none;color:var(--ana)}
+  nav{display:flex;gap:18px}
+  nav a{text-decoration:none;font-size:.95rem;opacity:.8}
+  nav a:hover{opacity:1;color:var(--ana)}
+  @media(max-width:640px){nav a:not(.menu-link){display:none}}
+
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:1rem}
+  .btn-ana{background:var(--ana);color:#fff}
+  .btn-vurgu{background:var(--vurgu);color:#222}
+
+  .hero{padding:80px 0;background:linear-gradient(135deg,color-mix(in srgb,var(--ana) 14%,#fff),var(--zemin))}
+  .hero .kap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  @media(max-width:820px){.hero .kap{grid-template-columns:1fr}}
+  .hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;color:var(--ana)}
+  .hero p{margin:16px 0 26px;font-size:1.1rem;max-width:44ch;color:#444}
+  .hero .butonlar{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-gorsel{aspect-ratio:1;border-radius:40% 60% 55% 45%/50% 45% 55% 50%;background:radial-gradient(circle at 30% 30%,var(--vurgu),color-mix(in srgb,var(--ana) 70%,#000));display:grid;place-items:center;font-size:7rem;box-shadow:0 20px 50px #0002}
+
+  section{padding:70px 0}
+  h2{font-size:clamp(1.6rem,3.4vw,2.2rem);color:var(--ana);margin-bottom:6px}
+  .alt{color:var(--soluk);margin-bottom:28px}
+
+  /* ---- QR MENÜ ---- */
+  .kategoriler{position:sticky;top:62px;z-index:40;background:var(--zemin);display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+  .kategoriler::-webkit-scrollbar{display:none}
+  .kategoriler button{flex:none;border:1px solid #0002;background:#fff;padding:8px 16px;border-radius:999px;font:inherit;font-size:.92rem;cursor:pointer}
+  .kategoriler button.aktif{background:var(--ana);color:#fff;border-color:var(--ana)}
+  .ara{width:100%;padding:12px 16px;border-radius:12px;border:1px solid #0002;font:inherit;margin-bottom:6px}
+  .menu-grup{margin-top:26px}
+  .menu-grup h3{font-size:1.25rem;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .urun{display:flex;justify-content:space-between;gap:16px;background:#fff;padding:14px 16px;border-radius:12px;margin-bottom:8px;box-shadow:0 1px 2px #0001}
+  .urun b{display:block}
+  .urun small{color:var(--soluk)}
+  .urun .fiyat{font-weight:800;color:var(--ana);white-space:nowrap}
+  .etiket{display:inline-block;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--vurgu);color:#222;margin-left:6px;vertical-align:middle}
+  .bos{color:var(--soluk);padding:20px 0}
+
+  /* ---- GALERİ ---- */
+  .galeri{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+  .galeri figure{aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;position:relative;display:grid;place-items:center;font-size:3.5rem;cursor:zoom-in}
+  .galeri figure img{width:100%;height:100%;object-fit:cover}
+  .galeri figcaption{position:absolute;left:0;right:0;bottom:0;padding:10px 12px;font-size:.85rem;color:#fff;background:linear-gradient(transparent,#0009)}
+  .lightbox{position:fixed;inset:0;background:#000d;z-index:200;display:none;place-items:center;padding:20px}
+  .lightbox.acik{display:grid}
+  .lightbox div{max-width:900px;width:100%;aspect-ratio:4/3;border-radius:var(--r);display:grid;place-items:center;font-size:8rem;overflow:hidden}
+  .lightbox img{width:100%;height:100%;object-fit:contain}
+
+  .iki{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media(max-width:820px){.iki{grid-template-columns:1fr}}
+  .kart{background:#fff;border-radius:var(--r);padding:24px;box-shadow:0 1px 3px #0001}
+  .kart p{margin:8px 0}
+  .harita{border:0;width:100%;min-height:320px;height:100%;border-radius:var(--r)}
+  .qr{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:18px;padding-top:18px;border-top:1px dashed #0002}
+  .qr img{width:120px;height:120px;background:#fff;padding:6px;border-radius:10px;border:1px solid #0001}
+  .qr small{color:var(--soluk);display:block;max-width:30ch}
+
+  footer{text-align:center;padding:30px 0 40px;color:var(--soluk);font-size:.9rem}
+
+  /* QR'dan gelen ziyaretçi: sadece menü görünür (adres sonuna ?menu eklenir) */
+  body.sadece-menu .hero, body.sadece-menu #galeri, body.sadece-menu #iletisim, body.sadece-menu nav{display:none}
+  body.sadece-menu #menu{padding-top:20px}
+</style>
+</head>
+<body>
+<div class="demo-rozet">DEMO</div>
+
+<header>
+  <div class="kap">
+    <a class="logo" href="./" data-alan="ad"></a>
+    <nav>
+      <a class="menu-link" href="#menu">Menü</a>
+      <a href="#galeri">Galeri</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="kap">
+    <div>
+      <h1 data-alan="slogan"></h1>
+      <p data-alan="aciklama"></p>
+      <div class="butonlar">
+        <a class="btn btn-ana" href="#menu">Menüyü Gör</a>
+        <a class="btn btn-vurgu" data-wa="Merhaba, rezervasyon yapmak istiyorum.">Rezervasyon</a>
+      </div>
+    </div>
+    <div class="hero-gorsel" data-alan="emoji"></div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="kap">
+    <h2>Menü</h2>
+    <p class="alt" id="menuAlt">Fiyatlara KDV dahildir.</p>
+    <input class="ara" id="ara" type="search" placeholder="Menüde ara… (örn: latte)">
+    <div class="kategoriler" id="kategoriler"></div>
+    <div id="menuIcerik"></div>
+  </div>
+</section>
+
+<section id="galeri" style="background:#fff">
+  <div class="kap">
+    <h2>Galeri</h2>
+    <p class="alt">Mekânımızdan kareler.</p>
+    <div class="galeri" id="galeriIcerik"></div>
+  </div>
+</section>
+
+<section id="iletisim">
+  <div class="kap iki">
+    <div class="kart">
+      <h2>İletişim</h2>
+      <p>📍 <span data-alan="adres"></span></p>
+      <p>📞 <a data-tel><span data-alan="telefon"></span></a></p>
+      <p>🕘 <span data-alan="saatler"></span></p>
+      <p style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-ana" data-wa="Merhaba!">WhatsApp</a>
+        <a class="btn btn-vurgu" id="yolTarifi" target="_blank" rel="noopener">Yol Tarifi</a>
+      </p>
+      <div class="qr">
+        <img id="qrKod" alt="Menü QR kodu" loading="lazy">
+        <div><b>Masa QR kodu</b><small>Bu kodu yazdırıp masalara koyun. Okutan müşteri doğrudan menüyü görür.</small></div>
+      </div>
+    </div>
+    <iframe class="harita" id="harita" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Konum"></iframe>
+  </div>
+</section>
+
+<footer>© <span id="yil"></span> <span data-alan="ad"></span> · Bu bir demo sitedir, bilgiler örnektir.</footer>
+
+<div class="lightbox" id="lightbox"><div></div></div>
+
+<script>
+/* =========================================================
+   MÜŞTERİYE GÖRE SADECE BU BÖLÜMÜ DEĞİŞTİRİN
+   ========================================================= */
+const SITE = {
+  ad: "Limon Ağacı Kafe",
+  emoji: "☕",
+  slogan: "Taze kahve, ev yapımı lezzetler.",
+  aciklama: "Güne güzel bir kahveyle başlayın. Kahvaltı, tatlı ve sıcak içecekler her gün taze hazırlanır.",
+  telefon: "0500 000 00 00",
+  whatsapp: "905000000000",
+  adres: "Örnek Cad. Demo Sk. No:5, Moda / İstanbul",
+  haritaSorgu: "Moda Sahili, Kadıköy",
+  saatler: "Her gün 08:00 – 23:00",
+  renkler: { ana: "#3f7d58", vurgu: "#f2c14e" },
+  paraBirimi: "₺",
+
+  // etiket: "Yeni", "Vegan", "Acı" gibi kısa bir not (isteğe bağlı)
+  menu: [
+    { kategori: "Kahveler", emoji: "☕", urunler: [
+      { ad: "Espresso", fiyat: 90, aciklama: "Tek shot" },
+      { ad: "Americano", fiyat: 110 },
+      { ad: "Latte", fiyat: 130, aciklama: "Yulaf sütü seçeneğiyle" },
+      { ad: "Flat White", fiyat: 135 },
+      { ad: "Türk Kahvesi", fiyat: 95, aciklama: "Lokum ile" },
+      { ad: "Soğuk Demleme", fiyat: 140, etiket: "Yeni" },
+    ]},
+    { kategori: "Sıcak İçecekler", emoji: "🍵", urunler: [
+      { ad: "Demlik Çay (2 kişilik)", fiyat: 120 },
+      { ad: "Sıcak Çikolata", fiyat: 130 },
+      { ad: "Salep", fiyat: 120, aciklama: "Tarçınlı" },
+    ]},
+    { kategori: "Kahvaltı", emoji: "🍳", urunler: [
+      { ad: "Serpme Kahvaltı (2 kişilik)", fiyat: 850, aciklama: "Pazar günleri 09:00–14:00" },
+      { ad: "Menemen", fiyat: 220 },
+      { ad: "Avokadolu Tost", fiyat: 260, etiket: "Vegan" },
+    ]},
+    { kategori: "Tatlılar", emoji: "🍰", urunler: [
+      { ad: "San Sebastian Cheesecake", fiyat: 210 },
+      { ad: "Brownie", fiyat: 170, aciklama: "Dondurma ile" },
+      { ad: "Limonlu Tart", fiyat: 180 },
+    ]},
+    { kategori: "Soğuk İçecekler", emoji: "🧊", urunler: [
+      { ad: "Ev Yapımı Limonata", fiyat: 120 },
+      { ad: "Ice Latte", fiyat: 140 },
+      { ad: "Su", fiyat: 30 },
+    ]},
+  ],
+
+  // Galeri: gorsel alanına fotoğraf adresi yazın (örn: "foto/salon.jpg").
+  // Boş bırakılırsa renkli bir yer tutucu gösterilir.
+  galeri: [
+    { baslik: "Bahçe", emoji: "🌿", gorsel: "" },
+    { baslik: "Kahve barı", emoji: "☕", gorsel: "" },
+    { baslik: "Kahvaltı", emoji: "🍳", gorsel: "" },
+    { baslik: "Tatlılar", emoji: "🍰", gorsel: "" },
+    { baslik: "İç salon", emoji: "🪴", gorsel: "" },
+    { baslik: "Akşam", emoji: "🌙", gorsel: "" },
+  ],
+
+  // İSTEĞE BAĞLI: Google Sheets menüsü ("Web'de yayınla > CSV" bağlantısı)
+  // Sütunlar: kategori | ad | fiyat | aciklama | etiket
+  sheetCsv: "",
+};
+/* ===================== AŞAĞISINA DOKUNMAYIN ===================== */
+
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const para=n=>isNaN(+n)?n:`${Number(n).toLocaleString("tr-TR")} ${SITE.paraBirimi}`;
+const waLink=m=>`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(m)}`;
+const kok=document.documentElement.style;
+const renkler=["#f2c14e","#3f7d58","#e07a5f","#81b29a","#3d405b","#f4a261"];
+let aktifKategori="Tümü";
+
+function csvOku(metin){
+  const satirlar=[]; let satir=[], hucre="", tirnak=false;
+  for(let i=0;i<metin.length;i++){
+    const c=metin[i];
+    if(tirnak){ if(c=='"'&&metin[i+1]=='"'){hucre+='"';i++} else if(c=='"') tirnak=false; else hucre+=c; }
+    else if(c=='"') tirnak=true;
+    else if(c==','){satir.push(hucre);hucre=""}
+    else if(c=='\n'||c=='\r'){ if(c=='\r'&&metin[i+1]=='\n')i++; satir.push(hucre);satirlar.push(satir);satir=[];hucre=""; }
+    else hucre+=c;
+  }
+  if(hucre||satir.length){satir.push(hucre);satirlar.push(satir)}
+  const [baslik,...veri]=satirlar.filter(r=>r.some(x=>x.trim()));
+  const b=baslik.map(x=>x.trim().toLowerCase());
+  return veri.map(r=>Object.fromEntries(b.map((k,i)=>[k,(r[i]||"").trim()])));
+}
+function tablodanMenu(satirlar){
+  const gruplar=new Map();
+  satirlar.filter(r=>r.ad).forEach(r=>{
+    const k=r.kategori||"Diğer";
+    if(!gruplar.has(k)) gruplar.set(k,{kategori:k,emoji:(SITE.menu.find(m=>m.kategori===k)||{}).emoji||"🍽️",urunler:[]});
+    gruplar.get(k).urunler.push(r);
+  });
+  return [...gruplar.values()];
+}
+
+function menuCiz(){
+  const q=$("#ara").value.trim().toLocaleLowerCase("tr");
+  $("#kategoriler").innerHTML=["Tümü",...SITE.menu.map(m=>m.kategori)].map(k=>
+    `<button class="${k===aktifKategori?"aktif":""}" data-k="${esc(k)}">${esc(k)}</button>`).join("");
+  const html=SITE.menu
+    .filter(g=>aktifKategori==="Tümü"||g.kategori===aktifKategori)
+    .map(g=>{
+      const urunler=g.urunler.filter(u=>!q||(u.ad+" "+(u.aciklama||"")).toLocaleLowerCase("tr").includes(q));
+      if(!urunler.length) return "";
+      return `<div class="menu-grup"><h3>${g.emoji||""} ${esc(g.kategori)}</h3>${urunler.map(u=>`
+        <div class="urun"><div><b>${esc(u.ad)}${u.etiket?`<span class="etiket">${esc(u.etiket)}</span>`:""}</b>
+        ${u.aciklama?`<small>${esc(u.aciklama)}</small>`:""}</div><span class="fiyat">${esc(para(u.fiyat))}</span></div>`).join("")}</div>`;
+    }).join("");
+  $("#menuIcerik").innerHTML=html||`<p class="bos">Aramanıza uygun ürün bulunamadı.</p>`;
+}
+
+function galeriCiz(){
+  $("#galeriIcerik").innerHTML=SITE.galeri.map((g,i)=>{
+    const ic=g.gorsel?`<img src="${esc(g.gorsel)}" alt="${esc(g.baslik)}" loading="lazy">`:g.emoji;
+    const zemin=g.gorsel?"#eee":`linear-gradient(135deg,${renkler[i%6]},${renkler[(i+2)%6]})`;
+    return `<figure data-i="${i}" style="background:${zemin}">${ic}<figcaption>${esc(g.baslik)}</figcaption></figure>`;
+  }).join("");
+}
+
+$("#kategoriler").addEventListener("click",e=>{
+  const k=e.target.dataset.k; if(!k) return;
+  aktifKategori=k; menuCiz();
+});
+$("#ara").addEventListener("input",menuCiz);
+$("#galeriIcerik").addEventListener("click",e=>{
+  const f=e.target.closest("figure"); if(!f) return;
+  const g=SITE.galeri[f.dataset.i], kutu=$("#lightbox div");
+  kutu.style.background=f.style.background;
+  kutu.innerHTML=g.gorsel?`<img src="${esc(g.gorsel)}" alt="${esc(g.baslik)}">`:g.emoji;
+  $("#lightbox").classList.add("acik");
+});
+$("#lightbox").addEventListener("click",()=>$("#lightbox").classList.remove("acik"));
+
+function baslat(){
+  kok.setProperty("--ana",SITE.renkler.ana); kok.setProperty("--vurgu",SITE.renkler.vurgu);
+  document.title=SITE.ad;
+  $$("[data-alan]").forEach(el=>el.textContent=SITE[el.dataset.alan]);
+  $$("[data-wa]").forEach(a=>{a.href=waLink(a.dataset.wa);a.target="_blank";a.rel="noopener"});
+  $$("[data-tel]").forEach(a=>a.href="tel:+"+SITE.whatsapp);
+  const q=encodeURIComponent(SITE.haritaSorgu);
+  $("#harita").src=`https://www.google.com/maps?q=${q}&output=embed`;
+  $("#yolTarifi").href=`https://www.google.com/maps/dir/?api=1&destination=${q}`;
+  $("#yil").textContent=new Date().getFullYear();
+
+  // Masa QR kodu: sitenin adresi + ?menu  (ücretsiz QR servisi ile)
+  const menuUrl=location.origin+location.pathname+"?menu";
+  $("#qrKod").src=`https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=0&data=${encodeURIComponent(menuUrl)}`;
+  if(new URLSearchParams(location.search).has("menu")){document.body.classList.add("sadece-menu")}
+
+  menuCiz(); galeriCiz();
+  if(SITE.sheetCsv){
+    fetch(SITE.sheetCsv).then(r=>r.text()).then(t=>{
+      const m=tablodanMenu(csvOku(t)); if(m.length){SITE.menu=m;menuCiz()}
+    }).catch(()=>{});
+  }
+}
+baslat();
+</script>
+</body>
+</html>

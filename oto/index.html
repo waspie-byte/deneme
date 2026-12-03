@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parlak Oto Yıkama & Servis — Demo</title>
+<meta name="description" content="Oto yıkama / oto servis için hazır site şablonu: hizmet paketleri, fiyat hesaplayıcı ve teklif formu.">
+<style>
+  :root{
+    --ana:#1e6bff;     /* SITE.renkler.ana */
+    --koyu:#0d1424;    /* SITE.renkler.koyu */
+    --zemin:#f3f6fb;
+    --yazi:#1b2230;
+    --soluk:#6a7385;
+    --r:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--zemin);color:var(--yazi);line-height:1.55}
+  a{color:inherit}
+  .kap{width:min(1120px,92%);margin:auto}
+  .demo-rozet{position:fixed;top:12px;right:-38px;z-index:99;background:#e63946;color:#fff;font:700 12px/1 system-ui;letter-spacing:.15em;padding:7px 44px;transform:rotate(45deg);box-shadow:0 2px 8px #0004;pointer-events:none}
+  @media(max-width:900px){header .kap{padding-right:40px}}
+
+  header{background:var(--koyu);color:#fff;position:sticky;top:0;z-index:50}
+  header .kap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+  .logo{font-weight:800;font-size:1.15rem;text-decoration:none}
+  .logo i{font-style:normal;color:var(--ana)}
+  nav{display:flex;gap:20px;font-size:.95rem}
+  nav a{text-decoration:none;opacity:.8}
+  nav a:hover{opacity:1}
+  @media(max-width:720px){nav{display:none}}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:1rem}
+  .btn-ana{background:var(--ana);color:#fff}
+  .btn-acik{background:#fff;color:var(--koyu)}
+  .btn-wa{background:#25d366;color:#fff}
+
+  .hero{background:linear-gradient(120deg,var(--koyu) 40%,color-mix(in srgb,var(--ana) 60%,var(--koyu)));color:#fff;padding:90px 0;position:relative;overflow:hidden}
+  .hero::after{content:"🚗";position:absolute;right:4%;bottom:-30px;font-size:min(30vw,260px);opacity:.12;transform:scaleX(-1)}
+  .hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;max-width:16ch}
+  .hero p{margin:18px 0 28px;max-width:48ch;opacity:.85;font-size:1.1rem}
+  .hero .butonlar{display:flex;gap:12px;flex-wrap:wrap}
+  .rozetler{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+  .rozetler span{background:#ffffff14;border:1px solid #ffffff22;padding:8px 14px;border-radius:999px;font-size:.9rem}
+
+  section{padding:72px 0}
+  h2{font-size:clamp(1.6rem,3.4vw,2.2rem);margin-bottom:6px}
+  .alt{color:var(--soluk);margin-bottom:30px}
+
+  .arac-sec{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+  .arac-sec button{border:2px solid #0001;background:#fff;padding:10px 16px;border-radius:12px;font:inherit;cursor:pointer;font-weight:600}
+  .arac-sec button.aktif{border-color:var(--ana);color:var(--ana)}
+
+  .paketler{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+  .paket{background:#fff;border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:14px;border:2px solid transparent;box-shadow:0 2px 10px #0000000d;position:relative}
+  .paket.one-cikan{border-color:var(--ana)}
+  .paket .serit{position:absolute;top:-12px;left:24px;background:var(--ana);color:#fff;font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:999px}
+  .paket h3{font-size:1.25rem}
+  .paket .fiyat{font-size:2rem;font-weight:800;color:var(--koyu)}
+  .paket .fiyat small{font-size:.9rem;font-weight:500;color:var(--soluk)}
+  .paket ul{list-style:none;display:grid;gap:8px;flex:1}
+  .paket li::before{content:"✓";color:var(--ana);font-weight:800;margin-right:8px}
+  .paket .sure{font-size:.88rem;color:var(--soluk)}
+
+  .ekler{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+  .ek{background:#fff;border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;gap:10px}
+  .ek b{color:var(--ana);white-space:nowrap}
+
+  .adimlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;counter-reset:a}
+  .adim{background:#fff;border-radius:var(--r);padding:22px}
+  .adim::before{counter-increment:a;content:counter(a);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ana);color:#fff;font-weight:800;margin-bottom:12px}
+
+  .teklif{background:var(--koyu);color:#fff}
+  .teklif .alt{color:#fffb}
+  .teklif-ic{display:grid;grid-template-columns:1.3fr .7fr;gap:24px}
+  @media(max-width:860px){.teklif-ic{grid-template-columns:1fr}}
+  form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+  label{font-size:.85rem;display:grid;gap:6px;opacity:.9}
+  input,select,textarea{font:inherit;padding:12px 14px;border-radius:10px;border:0;background:#fff;color:#111;width:100%}
+  .tam{grid-column:1/-1}
+  .onay{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;opacity:.85}
+  .onay input{width:auto;margin-top:4px}
+  .ozet-kutu{background:#ffffff10;border:1px solid #ffffff22;border-radius:var(--r);padding:22px;align-self:start}
+  .ozet-kutu .toplam{font-size:2.2rem;font-weight:800;color:#fff;margin:6px 0}
+  .ozet-kutu small{opacity:.7}
+  .ozet-kutu ul{list-style:none;margin-top:12px;display:grid;gap:4px;font-size:.92rem;opacity:.9}
+
+  .iletisim{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media(max-width:820px){.iletisim{grid-template-columns:1fr}}
+  .kart{background:#fff;border-radius:var(--r);padding:24px}
+  .kart p{margin:8px 0}
+  .harita{border:0;width:100%;min-height:300px;height:100%;border-radius:var(--r)}
+  footer{text-align:center;padding:30px 0 40px;color:var(--soluk);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="demo-rozet">DEMO</div>
+
+<header>
+  <div class="kap">
+    <a class="logo" href="#" data-alan="logoHtml"></a>
+    <nav>
+      <a href="#paketler">Paketler</a>
+      <a href="#ekler">Ek Hizmetler</a>
+      <a href="#teklif">Teklif Al</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+    <a class="btn btn-ana" href="#teklif" style="padding:9px 16px;font-size:.9rem">Teklif Al</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="kap">
+    <h1 data-alan="slogan"></h1>
+    <p data-alan="aciklama"></p>
+    <div class="butonlar">
+      <a class="btn btn-ana" href="#paketler">Paketleri İncele</a>
+      <a class="btn btn-acik" data-tel>📞 Hemen Ara</a>
+    </div>
+    <div class="rozetler" id="rozetler"></div>
+  </div>
+</section>
+
+<section id="paketler">
+  <div class="kap">
+    <h2>Hizmet Paketleri</h2>
+    <p class="alt">Araç tipinizi seçin, fiyatlar ona göre güncellensin.</p>
+    <div class="arac-sec" id="aracSec"></div>
+    <div class="paketler" id="paketListesi"></div>
+  </div>
+</section>
+
+<section id="ekler" style="padding-top:0">
+  <div class="kap">
+    <h2>Ek Hizmetler</h2>
+    <p class="alt">Paketinize ekleyebileceğiniz hizmetler.</p>
+    <div class="ekler" id="ekListesi"></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="kap">
+    <h2>Nasıl Çalışır?</h2>
+    <p class="alt">Üç adımda aracınız hazır.</p>
+    <div class="adimlar">
+      <div class="adim"><b>Teklif alın</b><p>Formu doldurun veya bizi arayın.</p></div>
+      <div class="adim"><b>Saati belirleyin</b><p>Size uygun gün ve saati birlikte planlayalım.</p></div>
+      <div class="adim"><b>Aracınızı teslim alın</b><p>İşlem bitince sizi arayıp haber veriyoruz.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="teklif" class="teklif">
+  <div class="kap">
+    <h2>Ücretsiz Teklif Alın</h2>
+    <p class="alt">Bilgilerinizi bırakın, mesajınız WhatsApp'ta hazır açılsın.</p>
+    <div class="teklif-ic">
+      <form id="teklifFormu">
+        <label>Ad Soyad<input name="ad" required></label>
+        <label>Telefon<input name="tel" type="tel" required placeholder="05xx xxx xx xx"></label>
+        <label>Araç tipi<select name="arac" id="fAarac"></select></label>
+        <label>Paket<select name="paket" id="fPaket"></select></label>
+        <label>Araç marka / model<input name="model" placeholder="Örn: Renault Clio 2019"></label>
+        <label>Tercih edilen tarih<input name="tarih" type="date"></label>
+        <fieldset class="tam" style="border:0">
+          <label style="margin-bottom:6px">Ek hizmetler</label>
+          <div id="fEkler" style="display:flex;flex-wrap:wrap;gap:8px 18px"></div>
+        </fieldset>
+        <label class="tam">Notunuz<textarea name="not" rows="3" placeholder="Aracınızla ilgili eklemek istedikleriniz"></textarea></label>
+        <label class="onay tam"><input type="checkbox" required> Bilgilerimin teklif hazırlamak için kullanılmasını kabul ediyorum.</label>
+        <div class="tam" style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-wa" type="submit">WhatsApp ile Gönder</button>
+          <button class="btn btn-acik" type="button" id="epostaGonder">E-posta ile Gönder</button>
+        </div>
+      </form>
+      <div class="ozet-kutu">
+        <small>Tahmini tutar</small>
+        <div class="toplam" id="toplam">—</div>
+        <small>Kesin fiyat araç durumuna göre belirlenir.</small>
+        <ul id="ozetListe"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="iletisim">
+  <div class="kap iletisim">
+    <div class="kart">
+      <h2>İletişim</h2>
+      <p>📍 <span data-alan="adres"></span></p>
+      <p>📞 <a data-tel><span data-alan="telefon"></span></a></p>
+      <p>✉️ <a id="epostaLink"><span data-alan="eposta"></span></a></p>
+      <p>🕘 <span data-alan="saatler"></span></p>
+      <p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-wa" data-wa="Merhaba, bilgi almak istiyorum.">WhatsApp</a>
+        <a class="btn btn-ana" id="yolTarifi" target="_blank" rel="noopener">Yol Tarifi</a>
+      </p>
+    </div>
+    <iframe class="harita" id="harita" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Konum"></iframe>
+  </div>
+</section>
+
+<footer>© <span id="yil"></span> <span data-alan="ad"></span> · Bu bir demo sitedir, bilgiler örnektir.</footer>
+
+<script>
+/* =========================================================
+   MÜŞTERİYE GÖRE SADECE BU BÖLÜMÜ DEĞİŞTİRİN
+   ========================================================= */
+const SITE = {
+  ad: "Parlak Oto",
+  logoHtml: "Parlak<i>Oto</i>",
+  slogan: "Aracınız ilk günkü gibi parlasın.",
+  aciklama: "İç-dış yıkama, detaylı temizlik, pasta-cila ve seramik kaplama. Randevulu çalışıyoruz, beklemeden teslim alın.",
+  telefon: "0500 000 00 00",
+  whatsapp: "905000000000",
+  eposta: "info@ornek-oto.com",
+  adres: "Örnek Sanayi Sitesi, Demo Cad. No:12, Ümraniye / İstanbul",
+  haritaSorgu: "Ümraniye, İstanbul",
+  saatler: "Pzt–Cmt 08:30 – 19:00 · Pazar kapalı",
+  renkler: { ana: "#1e6bff", koyu: "#0d1424" },
+  paraBirimi: "₺",
+  rozetler: ["🕒 Randevulu hizmet", "🧴 Kaliteli ürünler", "🧾 Faturalı", "🚙 Her araç tipi"],
+
+  // Fiyat, aşağıdaki "carpan" ile çarpılır (Otomobil = 1)
+  aracTipleri: [
+    { ad: "Otomobil", carpan: 1 },
+    { ad: "SUV / Crossover", carpan: 1.25 },
+    { ad: "Hafif Ticari", carpan: 1.4 },
+  ],
+
+  paketler: [
+    { ad: "Hızlı Yıkama", fiyat: 350, sure: "≈ 30 dk",
+      icerik: ["Köpüklü dış yıkama", "Jant temizliği", "Cam temizliği", "Kurulama"] },
+    { ad: "İç + Dış Yıkama", fiyat: 650, sure: "≈ 1 saat", oneCikan: true,
+      icerik: ["Hızlı yıkama dahil", "İç süpürme", "Torpido & konsol silme", "Paspas yıkama", "Koku giderici"] },
+    { ad: "Detaylı Temizlik", fiyat: 2400, sure: "≈ 4 saat",
+      icerik: ["İç + dış yıkama dahil", "Koltuk yıkama", "Tavan & döşeme temizliği", "Motor temizliği", "Plastik bakım"] },
+  ],
+
+  ekHizmetler: [
+    { ad: "Pasta & Cila", fiyat: 1800 },
+    { ad: "Seramik Kaplama", fiyat: 6500 },
+    { ad: "Far Parlatma", fiyat: 600 },
+    { ad: "Ozon ile Koku Giderme", fiyat: 400 },
+    { ad: "Lastik Parlatıcı", fiyat: 100 },
+    { ad: "Motor Yıkama", fiyat: 350 },
+  ],
+};
+/* ===================== AŞAĞISINA DOKUNMAYIN ===================== */
+
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const yuvarla=n=>Math.round(n/10)*10;
+const para=n=>`${yuvarla(n).toLocaleString("tr-TR")} ${SITE.paraBirimi}`;
+const waLink=m=>`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(m)}`;
+let aracIndex=0;
+
+function paketleriCiz(){
+  const c=SITE.aracTipleri[aracIndex].carpan;
+  $("#aracSec").innerHTML=SITE.aracTipleri.map((a,i)=>
+    `<button data-i="${i}" class="${i===aracIndex?"aktif":""}">${esc(a.ad)}</button>`).join("");
+  $("#paketListesi").innerHTML=SITE.paketler.map((p,i)=>`
+    <div class="paket ${p.oneCikan?"one-cikan":""}">
+      ${p.oneCikan?'<span class="serit">En çok tercih edilen</span>':""}
+      <h3>${esc(p.ad)}</h3>
+      <div class="fiyat">${para(p.fiyat*c)} <small>/ araç</small></div>
+      <ul>${p.icerik.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+      <span class="sure">⏱ ${esc(p.sure)}</span>
+      <a class="btn btn-ana" href="#teklif" data-paket="${i}">Bu paketi seç</a>
+    </div>`).join("");
+  $("#ekListesi").innerHTML=SITE.ekHizmetler.map(e=>
+    `<div class="ek"><span>${esc(e.ad)}</span><b>${para(e.fiyat*c)}</b></div>`).join("");
+  $("#fAarac").value=String(aracIndex);
+  hesapla();
+}
+
+function formuHazirla(){
+  $("#fAarac").innerHTML=SITE.aracTipleri.map((a,i)=>`<option value="${i}">${esc(a.ad)}</option>`).join("");
+  $("#fPaket").innerHTML=SITE.paketler.map((p,i)=>`<option value="${i}" ${p.oneCikan?"selected":""}>${esc(p.ad)}</option>`).join("")
+    +`<option value="-1">Sadece ek hizmet / emin değilim</option>`;
+  $("#fEkler").innerHTML=SITE.ekHizmetler.map((e,i)=>
+    `<label style="display:flex;gap:6px;align-items:center;opacity:1"><input type="checkbox" name="ek" value="${i}" style="width:auto"> ${esc(e.ad)}</label>`).join("");
+}
+
+function secimler(){
+  const f=$("#teklifFormu"), a=SITE.aracTipleri[+f.arac.value], pi=+f.paket.value;
+  const paket=pi>=0?SITE.paketler[pi]:null;
+  const ekler=[...f.querySelectorAll("[name=ek]:checked")].map(x=>SITE.ekHizmetler[+x.value]);
+  const toplam=((paket?paket.fiyat:0)+ekler.reduce((s,e)=>s+e.fiyat,0))*a.carpan;
+  return {f,a,paket,ekler,toplam};
+}
+function hesapla(){
+  const {a,paket,ekler,toplam}=secimler();
+  $("#toplam").textContent=toplam?para(toplam):"—";
+  $("#ozetListe").innerHTML=[`🚗 ${a.ad}`,paket&&`📦 ${paket.ad}`,...ekler.map(e=>`➕ ${e.ad}`)]
+    .filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join("");
+}
+function mesajOlustur(){
+  const {f,a,paket,ekler,toplam}=secimler();
+  let m=`Merhaba, teklif almak istiyorum.\n\nAd: ${f.ad.value}\nTelefon: ${f.tel.value}\nAraç tipi: ${a.ad}`;
+  if(f.model.value) m+=`\nAraç: ${f.model.value}`;
+  m+=`\nPaket: ${paket?paket.ad:"Belirtilmedi"}`;
+  if(ekler.length) m+=`\nEk hizmetler: ${ekler.map(e=>e.ad).join(", ")}`;
+  if(f.tarih.value) m+=`\nTercih edilen tarih: ${new Date(f.tarih.value+"T00:00").toLocaleDateString("tr-TR")}`;
+  if(f.not.value.trim()) m+=`\nNot: ${f.not.value.trim()}`;
+  if(toplam) m+=`\n\nSitedeki tahmini tutar: ${para(toplam)}`;
+  return m;
+}
+
+$("#aracSec").addEventListener("click",e=>{ if(e.target.dataset.i){aracIndex=+e.target.dataset.i;paketleriCiz()} });
+$("#paketListesi").addEventListener("click",e=>{ const p=e.target.dataset.paket; if(p!==undefined){$("#fPaket").value=p;hesapla()} });
+$("#teklifFormu").addEventListener("change",e=>{ if(e.target.name==="arac"){aracIndex=+e.target.value;paketleriCiz()} else hesapla() });
+$("#teklifFormu").addEventListener("submit",e=>{ e.preventDefault(); window.open(waLink(mesajOlustur()),"_blank"); });
+$("#epostaGonder").addEventListener("click",()=>{
+  const f=$("#teklifFormu"); if(!f.reportValidity()) return;
+  location.href=`mailto:${SITE.eposta}?subject=${encodeURIComponent("Teklif talebi - "+f.ad.value)}&body=${encodeURIComponent(mesajOlustur())}`;
+});
+
+function baslat(){
+  const k=document.documentElement.style;
+  k.setProperty("--ana",SITE.renkler.ana); k.setProperty("--koyu",SITE.renkler.koyu);
+  document.title=SITE.ad;
+  $$("[data-alan]").forEach(el=>{const a=el.dataset.alan; a.endsWith("Html")?el.innerHTML=SITE[a]:el.textContent=SITE[a]});
+  $$("[data-wa]").forEach(a=>{a.href=waLink(a.dataset.wa);a.target="_blank";a.rel="noopener"});
+  $$("[data-tel]").forEach(a=>a.href="tel:+"+SITE.whatsapp);
+  $("#epostaLink").href="mailto:"+SITE.eposta;
+  $("#rozetler").innerHTML=SITE.rozetler.map(r=>`<span>${esc(r)}</span>`).join("");
+  const q=encodeURIComponent(SITE.haritaSorgu);
+  $("#harita").src=`https://www.google.com/maps?q=${q}&output=embed`;
+  $("#yolTarifi").href=`https://www.google.com/maps/dir/?api=1&destination=${q}`;
+  $("#yil").textContent=new Date().getFullYear();
+  $("[name=tarih]").min=new Date().toISOString().slice(0,10);
+  formuHazirla(); paketleriCiz();
+}
+baslat();
+</script>
+</body>
+</html>

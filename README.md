@@ -1,1 +1,82 @@
-# deneme
+# Esnaf İçin Hazır Site Şablonları
+
+Küçük işletmelere (esnafa) ve Fiverr'daki yabancı müşterilere satılacak hazır demo siteler.
+Demolar hem portföy hem satış malzemesi: "Seninki böyle olacak."
+
+| Demo | Klasör | Öne çıkanlar |
+|---|---|---|
+| 💈 Berber / Kuaför | [`berber/`](berber/index.html) | Fiyat listesi, WhatsApp randevu formu, "şu an açık/kapalı", harita |
+| ☕ Kafe / Restoran | [`kafe/`](kafe/index.html) | Aramalı QR menü (`?menu`), masa QR kodu, galeri, rezervasyon |
+| 🚗 Oto Yıkama / Servis | [`oto/`](oto/index.html) | Araç tipine göre fiyat, ek hizmetler, fiyat hesaplayan teklif formu |
+| 🔧 Usta (Tesisat / Elektrik) | [`usta/`](usta/index.html) | Mobilde sabit "Ara / WhatsApp" çubuğu, hizmetler, bölgeler, SSS |
+
+Kök dizindeki [`index.html`](index.html) tüm demoları gösteren vitrin sayfasıdır.
+
+## Kurallar
+
+- İşletme adları **uydurma**, her sayfanın köşesinde **DEMO** yazar.
+- Gerçek dükkân adı, logo veya **sahte yorum kullanılmaz**. (Gerçek müşteri yorumları ancak müşteri izin verirse eklenir.)
+- Telefon `0500 000 00 00`, WhatsApp `905000000000` yer tutucudur.
+
+## Teknik
+
+- Her site **tek dosya** (`index.html` içinde HTML + CSS + JS). Kütüphane, derleme, sunucu yok.
+- Mobil uyumlu, hızlı. Dışarıya tek bağımlılık: Google Maps gömme (berber, kafe, oto)
+  ve kafe demosundaki QR kodu için `api.qrserver.com`.
+- Formların arka ucu yok: form doldurulunca mesaj **WhatsApp'ta hazır açılır**
+  (oto demosunda ayrıca e-posta seçeneği var). Bu yüzden barındırma bedava kalır.
+
+## Müşteriye göre 10 dakikada özelleştirme
+
+Her dosyada `<script>` içinde şu blok var:
+
+```js
+/* MÜŞTERİYE GÖRE SADECE BU BÖLÜMÜ DEĞİŞTİRİN */
+const SITE = { ad: "...", telefon: "...", whatsapp: "90...", renkler: {...}, hizmetler: [...] };
+/* AŞAĞISINA DOKUNMAYIN */
+```
+
+Adım adım: [`docs/ozellestirme.md`](docs/ozellestirme.md)
+
+## "Kendim düzenlemek istiyorum" diyen müşteri
+
+**Google Sheets ile (ücretsiz, kod bilgisi gerekmez)** — berber ve kafe demolarında hazır.
+Müşteri tabloda fiyatı değiştirir, site kendiliğinden güncellenir.
+Kurulum: [`docs/google-sheets.md`](docs/google-sheets.md)
+
+(Seçenek A, yani basit düzenleme paneli, sonraki adımlarda.)
+
+## Ücretsiz yayın
+
+[`docs/yayinlama.md`](docs/yayinlama.md): Vercel, Cloudflare Pages, GitHub Pages.
+Müşteriye söylenecek: **"Hosting bedava, sadece alan adı ücreti var."**
+
+## Satış malzemesi
+
+- [`docs/brosur.html`](docs/brosur.html): Esnafa verilecek tek sayfalık broşür (tarayıcıda açıp yazdır → PDF)
+- [`docs/whatsapp-mesaji.md`](docs/whatsapp-mesaji.md): WhatsApp tanıtım mesajları
+- [`docs/fiverr-gig.md`](docs/fiverr-gig.md): Fiverr gig başlık, açıklama ve paket metinleri (İngilizce)
+
+## Yerelde açmak
+
+Dosyayı çift tıklayıp tarayıcıda açmak yeterli. Google Sheets özelliğini denemek için küçük bir sunucu açın:
+
+```bash
+python3 -m http.server 8000
+```
+
+Sonra tarayıcıda `http://localhost:8000` adresini açın.
+
+## Yapılacaklar
+
+- [x] Repo
+- [x] 1. demo: Berber
+- [x] 2. demo: Kafe
+- [x] 3. demo: Oto servis / yıkama
+- [x] 4. demo: Usta (tesisat / elektrik)
+- [x] Broşür + WhatsApp tanıtım mesajı
+- [x] Fiverr gig metinleri (İngilizce)
+- [ ] Demoları ücretsiz yayına al (Vercel / Cloudflare Pages)
+- [ ] Fiverr için İngilizce demo sürümleri
+- [ ] Emlakçı demosu
+- [ ] Seçenek A: basit düzenleme paneli

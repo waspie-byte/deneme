@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Broşür — İşletmenize Web Sitesi</title>
+<style>
+  @page{size:A4;margin:0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1d2230;background:#e9ecf1}
+  .sayfa{width:210mm;min-height:297mm;margin:20px auto;background:#fff;padding:16mm 16mm 12mm;display:flex;flex-direction:column;gap:9mm;box-shadow:0 4px 30px #0002}
+  @media print{body{background:#fff}.sayfa{margin:0;box-shadow:none}.yazdir{display:none}}
+  .ust{background:linear-gradient(120deg,#1c2333,#2f4a7a);color:#fff;border-radius:6mm;padding:11mm 10mm}
+  .ust small{letter-spacing:.2em;font-weight:700;opacity:.7}
+  h1{font-size:28pt;line-height:1.1;margin-top:3mm}
+  .ust p{margin-top:4mm;font-size:12.5pt;opacity:.9;max-width:140mm}
+  h2{font-size:15pt;margin-bottom:3mm}
+  .izgara{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+  .kutu{border:1px solid #e3e6ec;border-radius:4mm;padding:5mm;font-size:11pt}
+  .kutu b{display:block;font-size:12pt;margin-bottom:1mm}
+  .kutu span{color:#5d6576}
+  .kimler{display:flex;gap:3mm;flex-wrap:wrap}
+  .kimler span{background:#f1f4f9;border-radius:99px;padding:2.5mm 5mm;font-size:11pt}
+  .fiyat{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+  .fiyat div{background:#fff7ec;border:1.5px solid #ffcf94;border-radius:4mm;padding:5mm}
+  .fiyat b{font-size:13pt}
+  .fiyat p{font-size:10.5pt;color:#5d6576;margin-top:1mm}
+  .vurgu{background:#e9f9ef;border-radius:4mm;padding:5mm 6mm;font-size:13pt;font-weight:700;color:#146c3a;text-align:center}
+  .alt{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8mm;border-top:2px solid #1c2333;padding-top:6mm}
+  .alt .iletisim{font-size:12pt;line-height:1.7}
+  .alt img{width:30mm;height:30mm}
+  .alt small{display:block;font-size:9pt;color:#5d6576;text-align:center}
+  .yazdir{position:fixed;right:20px;bottom:20px;padding:12px 20px;border:0;border-radius:10px;background:#1c2333;color:#fff;font:700 15px system-ui;cursor:pointer}
+  [contenteditable]:hover{outline:1px dashed #99a}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <div class="ust">
+    <small>İŞLETMENİZE ÖZEL</small>
+    <h1>Müşterileriniz sizi telefondan arıyor.<br>Bulabiliyorlar mı?</h1>
+    <p>Hızlı açılan, telefona uygun, tek tuşla arama ve WhatsApp butonlu web sitesi. Birkaç gün içinde hazır.</p>
+  </div>
+
+  <div>
+    <h2>Kimler için?</h2>
+    <div class="kimler">
+      <span>💈 Berber & Kuaför</span><span>☕ Kafe & Restoran</span><span>🚗 Oto Yıkama & Servis</span>
+      <span>🔧 Tesisatçı & Elektrikçi</span><span>🏪 Diğer esnaf</span>
+    </div>
+  </div>
+
+  <div>
+    <h2>Sitenizde neler olur?</h2>
+    <div class="izgara">
+      <div class="kutu"><b>📱 Telefona uygun</b><span>Müşterilerin çoğu siteye telefondan girer. Her ekranda düzgün görünür.</span></div>
+      <div class="kutu"><b>💬 WhatsApp & arama butonu</b><span>Müşteri tek tuşla sizi arar veya randevu ister.</span></div>
+      <div class="kutu"><b>📋 Hizmet & fiyat listesi</b><span>Ya da kafeler için masaya konan QR menü.</span></div>
+      <div class="kutu"><b>🗺️ Harita & yol tarifi</b><span>Adresiniz Google Haritalar ile gösterilir.</span></div>
+      <div class="kutu"><b>🕘 Çalışma saatleri</b><span>"Şu an açık / kapalı" bilgisi otomatik görünür.</span></div>
+      <div class="kutu"><b>✏️ Fiyatı kendiniz değiştirin</b><span>İsterseniz bir Google tablosundan, kod bilmeden.</span></div>
+    </div>
+  </div>
+
+  <div class="vurgu">Barındırma (hosting) ücretsiz. Sadece alan adı (www.isletmeniz.com) ücreti var.</div>
+
+  <div>
+    <h2>Fiyat</h2>
+    <div class="fiyat">
+      <div><b contenteditable>Kurulum: [ ... ] ₺</b><p>Tek seferlik. Siteniz adınız, renkleriniz ve fiyatlarınızla hazırlanır.</p></div>
+      <div><b contenteditable>Bakım: [ ... ] ₺ / ay</b><p>İsteğe bağlı. Fiyat, fotoğraf ve metin güncellemeleri sizin yerinize yapılır.</p></div>
+    </div>
+  </div>
+
+  <div class="alt">
+    <div class="iletisim" contenteditable>
+      <b>Emre</b><br>
+      📞 / WhatsApp: [ 05xx xxx xx xx ]<br>
+      🌐 Örnek siteler: [ demo linki ]
+    </div>
+    <div><img id="qr" alt="Demo QR"><small>Örnekleri görmek için okutun</small></div>
+  </div>
+</div>
+<button class="yazdir" onclick="print()">Yazdır / PDF</button>
+<script>
+  // QR koda gidecek adres: yayına aldıktan sonra demo vitrin sayfasının adresini yazın.
+  const DEMO_ADRESI = "https://example.com";
+  document.getElementById("qr").src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=0&data="+encodeURIComponent(DEMO_ADRESI);
+</script>
+</body>
+</html>

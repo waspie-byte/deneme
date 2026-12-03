@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hızlı Usta Tesisat & Elektrik — Demo</title>
+<meta name="description" content="Usta (tesisatçı, elektrikçi) için hazır site şablonu: hizmet listesi, hızlı arama, hizmet bölgeleri ve sık sorulan sorular.">
+<style>
+  :root{
+    --ana:#ff7a00;     /* SITE.renkler.ana */
+    --koyu:#1c2333;    /* SITE.renkler.koyu */
+    --zemin:#f6f7f9;
+    --yazi:#1f2430;
+    --soluk:#687082;
+    --r:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--zemin);color:var(--yazi);line-height:1.55;padding-bottom:76px}
+  a{color:inherit}
+  .kap{width:min(1100px,92%);margin:auto}
+  .demo-rozet{position:fixed;top:12px;right:-38px;z-index:99;background:#e63946;color:#fff;font:700 12px/1 system-ui;letter-spacing:.15em;padding:7px 44px;transform:rotate(45deg);box-shadow:0 2px 8px #0004;pointer-events:none}
+  @media(max-width:900px){header .kap{padding-right:40px}}
+
+  .ust-bant{background:var(--ana);color:#fff;text-align:center;font-weight:700;font-size:.92rem;padding:8px 12px}
+  header{background:#fff;border-bottom:1px solid #0001;position:sticky;top:0;z-index:50}
+  header .kap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+  .logo{font-weight:800;font-size:1.1rem;text-decoration:none;display:flex;align-items:center;gap:10px}
+  .logo span{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--ana);color:#fff}
+  nav{display:flex;gap:18px;font-size:.95rem}
+  nav a{text-decoration:none;opacity:.75}
+  nav a:hover{opacity:1;color:var(--ana)}
+  @media(max-width:760px){nav{display:none}}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:12px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font-size:1.02rem}
+  .btn-ana{background:var(--ana);color:#fff}
+  .btn-koyu{background:var(--koyu);color:#fff}
+  .btn-wa{background:#25d366;color:#fff}
+
+  .hero{background:var(--koyu);color:#fff;padding:80px 0}
+  .hero .kap{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
+  @media(max-width:860px){.hero .kap{grid-template-columns:1fr}}
+  .hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1}
+  .hero h1 em{font-style:normal;color:var(--ana)}
+  .hero p{margin:16px 0 26px;opacity:.85;font-size:1.1rem;max-width:46ch}
+  .hero .butonlar{display:flex;gap:12px;flex-wrap:wrap}
+  .ara-kutu{background:#fff;color:var(--yazi);border-radius:var(--r);padding:24px;text-align:center}
+  .ara-kutu .numara{font-size:clamp(1.6rem,4vw,2.1rem);font-weight:800;color:var(--ana);display:block;margin:6px 0 14px;text-decoration:none}
+  .ara-kutu small{color:var(--soluk)}
+  .ara-kutu .btn{width:100%;margin-top:8px}
+
+  section{padding:70px 0}
+  h2{font-size:clamp(1.6rem,3.4vw,2.2rem);margin-bottom:6px}
+  .alt{color:var(--soluk);margin-bottom:28px}
+
+  .sekmeler{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+  .sekmeler button{border:2px solid #0001;background:#fff;padding:10px 16px;border-radius:12px;font:inherit;font-weight:700;cursor:pointer}
+  .sekmeler button.aktif{background:var(--koyu);color:#fff;border-color:var(--koyu)}
+  .hizmetler{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .hizmet{background:#fff;border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 3px #0001}
+  .hizmet .ikon{font-size:1.8rem}
+  .hizmet b{font-size:1.05rem}
+  .hizmet p{color:var(--soluk);font-size:.93rem;flex:1}
+  .hizmet .fiyat{font-weight:800;color:var(--ana)}
+  .hizmet a{font-size:.9rem;font-weight:700;color:var(--koyu)}
+
+  .neden{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+  .neden div{background:#fff;border-radius:var(--r);padding:20px;border-top:4px solid var(--ana)}
+  .neden b{display:block;margin:6px 0 4px}
+  .neden p{color:var(--soluk);font-size:.93rem}
+
+  .bolgeler{display:flex;flex-wrap:wrap;gap:8px}
+  .bolgeler span{background:#fff;border:1px solid #0001;padding:8px 14px;border-radius:999px;font-size:.93rem}
+
+  details{background:#fff;border-radius:12px;padding:16px 18px;margin-bottom:10px}
+  summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+  summary::after{content:"+";font-size:1.3rem;line-height:1;color:var(--ana)}
+  details[open] summary::after{content:"−"}
+  details p{margin-top:10px;color:var(--soluk)}
+
+  .cta{background:var(--ana);color:#fff;text-align:center;border-radius:var(--r);padding:44px 24px}
+  .cta h2{color:#fff}
+  .cta p{opacity:.9;margin:6px 0 20px}
+  footer{text-align:center;padding:30px 0;color:var(--soluk);font-size:.9rem}
+
+  /* Mobilde altta sabit arama çubuğu */
+  .alt-cubuk{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;background:#fff;box-shadow:0 -4px 20px #0002}
+  .alt-cubuk .btn{padding:14px 10px}
+  @media(min-width:861px){.alt-cubuk{display:none} body{padding-bottom:0}}
+</style>
+</head>
+<body>
+<div class="demo-rozet">DEMO</div>
+<div class="ust-bant" data-alan="ustBant"></div>
+
+<header>
+  <div class="kap">
+    <a class="logo" href="#"><span data-alan="logoIkon"></span><b data-alan="ad"></b></a>
+    <nav>
+      <a href="#hizmetler">Hizmetler</a>
+      <a href="#bolgeler">Bölgeler</a>
+      <a href="#sss">SSS</a>
+    </nav>
+    <a class="btn btn-ana" data-tel style="padding:9px 16px;font-size:.92rem">📞 Ara</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="kap">
+    <div>
+      <h1 data-alan="sloganHtml"></h1>
+      <p data-alan="aciklama"></p>
+      <div class="butonlar">
+        <a class="btn btn-ana" data-tel>📞 Hemen Ara</a>
+        <a class="btn btn-wa" data-wa="Merhaba, arıza için destek almak istiyorum. Fotoğraf gönderiyorum:">📷 Fotoğraf Gönder</a>
+      </div>
+    </div>
+    <div class="ara-kutu">
+      <small>Hemen ulaşın</small>
+      <a class="numara" data-tel><span data-alan="telefon"></span></a>
+      <small data-alan="aramaNotu"></small>
+      <a class="btn btn-ana" data-tel>Şimdi Ara</a>
+      <a class="btn btn-wa" data-wa="Merhaba, bilgi almak istiyorum.">WhatsApp'tan Yaz</a>
+    </div>
+  </div>
+</section>
+
+<section id="hizmetler">
+  <div class="kap">
+    <h2>Hizmetlerimiz</h2>
+    <p class="alt">Fiyatlar başlangıç fiyatıdır. Kesin fiyat yerinde keşif sonrası verilir.</p>
+    <div class="sekmeler" id="sekmeler"></div>
+    <div class="hizmetler" id="hizmetListesi"></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="kap">
+    <h2>Neden Biz?</h2>
+    <p class="alt">Çalışma şeklimiz.</p>
+    <div class="neden" id="neden"></div>
+  </div>
+</section>
+
+<section id="bolgeler" style="padding-top:0">
+  <div class="kap">
+    <h2>Hizmet Bölgeleri</h2>
+    <p class="alt">Aşağıdaki bölgelere servis veriyoruz.</p>
+    <div class="bolgeler" id="bolgeListesi"></div>
+  </div>
+</section>
+
+<section id="sss" style="padding-top:0">
+  <div class="kap">
+    <h2>Sık Sorulan Sorular</h2>
+    <p class="alt">Aklınıza takılanlar.</p>
+    <div id="sssListesi"></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="kap">
+    <div class="cta">
+      <h2>Arıza mı var? Beklemeyin.</h2>
+      <p>Arayın, sorunu anlatın; size en kısa sürede dönüş yapalım.</p>
+      <a class="btn btn-koyu" data-tel>📞 <span data-alan="telefon"></span></a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="yil"></span> <span data-alan="ad"></span> · Bu bir demo sitedir, bilgiler örnektir.</footer>
+
+<div class="alt-cubuk">
+  <a class="btn btn-ana" data-tel>📞 Ara</a>
+  <a class="btn btn-wa" data-wa="Merhaba, bilgi almak istiyorum.">WhatsApp</a>
+</div>
+
+<script>
+/* =========================================================
+   MÜŞTERİYE GÖRE SADECE BU BÖLÜMÜ DEĞİŞTİRİN
+   ========================================================= */
+const SITE = {
+  ad: "Hızlı Usta",
+  logoIkon: "🔧",
+  ustBant: "🚨 Acil arızalarda 7/24 ulaşabilirsiniz",
+  sloganHtml: "Tesisat ve elektrik arızanıza <em>aynı gün</em> çözüm.",
+  aciklama: "Su kaçağı, tıkanıklık, kombi bakımı, sigorta ve priz arızaları. Fiyatı işe başlamadan önce söylüyoruz.",
+  telefon: "0500 000 00 00",
+  whatsapp: "905000000000",
+  aramaNotu: "Hafta içi 08:00 – 20:00 · Acil durumlarda 7/24",
+  renkler: { ana: "#ff7a00", koyu: "#1c2333" },
+  paraBirimi: "₺",
+
+  hizmetler: [
+    { kategori: "Tesisat", ikon: "🚿", ad: "Su Kaçağı Tespiti", fiyat: "1.500 ₺'den", aciklama: "Kırmadan, cihazla kaçak tespiti." },
+    { kategori: "Tesisat", ikon: "🪠", ad: "Tıkanıklık Açma", fiyat: "800 ₺'den", aciklama: "Lavabo, gider, tuvalet ve mutfak tıkanıklıkları." },
+    { kategori: "Tesisat", ikon: "🔥", ad: "Kombi Bakımı", fiyat: "1.200 ₺'den", aciklama: "Yıllık bakım, petek temizliği, basınç ayarı." },
+    { kategori: "Tesisat", ikon: "🚰", ad: "Batarya / Musluk Değişimi", fiyat: "600 ₺'den", aciklama: "Malzeme sizden ya da bizden." },
+    { kategori: "Elektrik", ikon: "⚡", ad: "Sigorta & Kaçak Akım", fiyat: "700 ₺'den", aciklama: "Sigorta atması, kaçak akım rölesi arızaları." },
+    { kategori: "Elektrik", ikon: "🔌", ad: "Priz / Anahtar Montajı", fiyat: "400 ₺'den", aciklama: "Yeni hat çekme ve değişim." },
+    { kategori: "Elektrik", ikon: "💡", ad: "Aydınlatma Montajı", fiyat: "500 ₺'den", aciklama: "Avize, spot, LED şerit." },
+    { kategori: "Elektrik", ikon: "🏠", ad: "Daire Elektrik Tesisatı", fiyat: "Keşif ile", aciklama: "Yenileme ve komple tesisat." },
+  ],
+
+  nedenBiz: [
+    { ikon: "💬", baslik: "Önce fiyat, sonra iş", aciklama: "Fiyatı işe başlamadan söyleriz, sürpriz olmaz." },
+    { ikon: "⏱", baslik: "Hızlı dönüş", aciklama: "Aynı gün içinde size dönüş yapmayı hedefliyoruz." },
+    { ikon: "🧾", baslik: "Faturalı hizmet", aciklama: "Yapılan iş ve malzeme için fatura verilir." },
+    { ikon: "🧹", baslik: "Temiz çalışma", aciklama: "İş bitince alanı temiz bırakırız." },
+  ],
+
+  bolgeler: ["Kadıköy", "Ataşehir", "Üsküdar", "Maltepe", "Ümraniye", "Kartal"],
+
+  sss: [
+    { s: "Keşif ücretli mi?", c: "Hizmet bölgemiz içinde, iş yapılırsa keşif ücretsizdir." },
+    { s: "Ne kadar sürede gelirsiniz?", c: "Yoğunluğa göre değişir; arayıp sorduğunuzda size net bir saat veririz." },
+    { s: "Malzemeyi kim alıyor?", c: "İsterseniz biz getiririz, isterseniz kendi aldığınız malzemeyle çalışırız." },
+    { s: "Ödeme nasıl yapılıyor?", c: "Nakit, havale veya kredi kartı ile ödeme yapabilirsiniz." },
+  ],
+};
+/* ===================== AŞAĞISINA DOKUNMAYIN ===================== */
+
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const waLink=m=>`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(m)}`;
+let aktif="Tümü";
+
+function hizmetleriCiz(){
+  const kategoriler=["Tümü",...new Set(SITE.hizmetler.map(h=>h.kategori))];
+  $("#sekmeler").innerHTML=kategoriler.length>2?kategoriler.map(k=>
+    `<button data-k="${esc(k)}" class="${k===aktif?"aktif":""}">${esc(k)}</button>`).join(""):"";
+  $("#hizmetListesi").innerHTML=SITE.hizmetler.filter(h=>aktif==="Tümü"||h.kategori===aktif).map(h=>`
+    <div class="hizmet"><span class="ikon">${h.ikon||"🔧"}</span><b>${esc(h.ad)}</b><p>${esc(h.aciklama)}</p>
+    <span class="fiyat">${esc(h.fiyat)}</span>
+    <a href="${waLink(`Merhaba, "${h.ad}" hizmeti için bilgi almak istiyorum.`)}" target="_blank" rel="noopener">Bu iş için yaz →</a></div>`).join("");
+}
+
+$("#sekmeler").addEventListener("click",e=>{ if(e.target.dataset.k){aktif=e.target.dataset.k;hizmetleriCiz()} });
+
+function baslat(){
+  const k=document.documentElement.style;
+  k.setProperty("--ana",SITE.renkler.ana); k.setProperty("--koyu",SITE.renkler.koyu);
+  document.title=SITE.ad;
+  $$("[data-alan]").forEach(el=>{const a=el.dataset.alan; a.endsWith("Html")?el.innerHTML=SITE[a]:el.textContent=SITE[a]});
+  $$("[data-wa]").forEach(a=>{a.href=waLink(a.dataset.wa);a.target="_blank";a.rel="noopener"});
+  $$("[data-tel]").forEach(a=>a.href="tel:+"+SITE.whatsapp);
+  $("#neden").innerHTML=SITE.nedenBiz.map(n=>`<div><span style="font-size:1.6rem">${n.ikon}</span><b>${esc(n.baslik)}</b><p>${esc(n.aciklama)}</p></div>`).join("");
+  $("#bolgeListesi").innerHTML=SITE.bolgeler.map(b=>`<span>📍 ${esc(b)}</span>`).join("");
+  $("#sssListesi").innerHTML=SITE.sss.map(x=>`<details><summary>${esc(x.s)}</summary><p>${esc(x.c)}</p></details>`).join("");
+  $("#yil").textContent=new Date().getFullYear();
+  hizmetleriCiz();
+}
+baslat();
+</script>
+</body>
+</html>
