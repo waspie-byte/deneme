@@ -1,4 +1,6 @@
-# Esnaf İçin Hazır Site Şablonları
+# Studio Emre — Esnaf İçin Hazır Site Şablonları
+
+Canlı adres: **https://studioemre.com** (alan adı bağlandıktan sonra)
 
 Küçük işletmelere (esnafa) ve Fiverr'daki yabancı müşterilere satılacak hazır demo siteler.
 Demolar hem portföy hem satış malzemesi: "Seninki böyle olacak."

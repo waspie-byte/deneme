@@ -1,7 +1,8 @@
 # Fiverr Gig Texts (English)
 
 > The seller account is opened by Emre. Copy-paste the texts below into Fiverr.
-> Replace `[demo link]` with the live demo URLs after deployment.
+> Fiverr does not allow external links in gig descriptions or messages. Do NOT paste studioemre.com there.
+> Instead, upload screenshots of the demos to the gig gallery and portfolio (Fiverr's own portfolio section).
 > Do not promise things that are not in the templates (e.g. online payments, booking calendars with a database).
 
 ---
@@ -45,7 +46,7 @@ Programming & Tech → Website Development → Business Website (or "Landing Pag
 >
 > **Hosting is free. You only pay for your domain name.**
 >
-> See live demos: [demo link]
+> See the demo screenshots in the gallery above.
 >
 > **Before ordering, please send me a message** with your business type so I can confirm it fits.
 >
