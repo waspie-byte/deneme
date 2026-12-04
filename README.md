@@ -7,11 +7,15 @@ Demolar hem portföy hem satış malzemesi: "Seninki böyle olacak."
 
 | Demo | Klasör | Öne çıkanlar |
 |---|---|---|
-| 💈 Berber / Kuaför | [`berber/`](berber/index.html) | Fiyat listesi, WhatsApp randevu formu, "şu an açık/kapalı", harita |
-| ☕ Kafe / Restoran | [`kafe/`](kafe/index.html) | Aramalı QR menü (`?menu`), masa QR kodu, galeri, rezervasyon |
-| 🚗 Oto Yıkama / Servis | [`oto/`](oto/index.html) | Araç tipine göre fiyat, ek hizmetler, fiyat hesaplayan teklif formu |
-| 🔧 Usta (Tesisat / Elektrik) | [`usta/`](usta/index.html) | Mobilde sabit "Ara / WhatsApp" çubuğu, hizmetler, bölgeler, SSS |
+| 💈 Berber / Kuaför | [`berber/`](berber/index.html) | Online randevu sihirbazı (hizmet + usta + gün/saat), ekip, fiyat listesi, SSS |
+| ☕ Kafe / Restoran | [`kafe/`](kafe/index.html) | QR menü + filtreler, sepet ile masadan/gel-al sipariş, rezervasyon, etkinlikler, Wi-Fi kartı |
+| 🚗 Oto Yıkama / Servis | [`oto/`](oto/index.html) | Fiyat hesaplayan teklif formu, gün/saat seçimi, plaka, vale hizmeti, SSS |
+| 🔧 Usta (Tesisat / Elektrik) | [`usta/`](usta/index.html) | 3 adımda arıza bildirimi, başlangıç fiyatı, bölge kontrolü, mobil arama çubuğu |
 
+**Hepsinde ortak:** talepler WhatsApp, SMS, e-posta, arama veya kopyalama ile gönderilebilir; randevular takvime (.ics)
+eklenebilir; `formEposta` doldurulursa talep doğrudan e-postaya gelir (formsubmit.co, ücretsiz); açık/kapalı durumu,
+kapatılabilir kampanya kartı (`duyuru`), mobil alt çubuk, Google için işletme bilgisi (JSON-LD), paylaşım önizlemesi.
+Ortak kod `ortak/` klasöründe; değiştirince `python3 araclar/ortak-ekle.py` ile sitelere gömülür (siteler tek dosya kalır).
 Kök dizindeki [`index.html`](index.html) tüm demoları gösteren vitrin sayfasıdır.
 
 ## Kurallar
