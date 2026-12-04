@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Limon Ağacı Kafe — Demo</title>
 <meta name="description" content="Kafe / restoran için hazır site şablonu: QR menü, galeri, konum ve iletişim.">
+<meta property="og:title" content="Limon Ağacı Kafe — Menü, Sipariş ve Rezervasyon">
+<meta property="og:description" content="QR menü, masadan sipariş, gel-al ve online rezervasyon.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1200&h=630&q=70&auto=format&fit=crop">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2f5d46">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
@@ -140,8 +145,150 @@
   .belir.gorundu{opacity:1;transform:none}
   @media(prefers-reduced-motion:reduce){*{transition:none!important}.belir{opacity:1;transform:none}}
 
+  /* ---------- Menü: filtre, ekle butonu ---------- */
+  .filtreler{display:flex;gap:8px;flex-wrap:wrap;margin-top:-18px;margin-bottom:6px}
+  .filtreler button{border:1px dashed #ffffff55;background:transparent;color:#ffffffcc;padding:6px 14px;border-radius:999px;font:500 .82rem var(--sans);cursor:pointer}
+  .filtreler button.aktif{border-style:solid;background:#fff;color:var(--ana)}
+  .urun{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
+  .ekle{width:36px;height:36px;border-radius:50%;border:1px solid #ffffff55;background:transparent;color:#fff;font-size:1.3rem;line-height:1;cursor:pointer;transition:all .2s;display:grid;place-items:center}
+  .ekle:hover{background:var(--vurgu);border-color:var(--vurgu);color:var(--yazi)}
+  .ekle.var{background:var(--vurgu);border-color:var(--vurgu);color:var(--yazi);font-size:.9rem;font-weight:700}
+  .wifi{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#ffffff14;border:1px solid #ffffff26;border-radius:18px;padding:14px 18px;margin-bottom:28px;font-size:.92rem}
+  .wifi b{font-weight:600}
+  .wifi small{opacity:.7;display:block;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
+  .wifi button{margin-left:auto;border:0;background:#fff;color:var(--ana);border-radius:999px;padding:9px 16px;font:600 .85rem var(--sans);cursor:pointer}
+
+  /* ---------- Sepet ---------- */
+  .sepet-cubuk{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:92;width:min(560px,calc(100% - 24px));background:var(--yazi);color:#fff;border-radius:999px;padding:8px 8px 8px 22px;display:flex;align-items:center;gap:14px;box-shadow:0 20px 40px -10px #0007;transition:transform .4s cubic-bezier(.2,.9,.3,1.2)}
+  .sepet-cubuk.goster{transform:translate(-50%,0)}
+  @media(max-width:860px){body.o-cubuklu .sepet-cubuk{bottom:76px}}
+  .sepet-cubuk .adet{background:var(--vurgu);color:var(--yazi);border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center;font-weight:700;font-size:.85rem;padding:0 8px}
+  .sepet-cubuk .btn{margin-left:auto;background:var(--vurgu);color:var(--yazi);padding:12px 20px}
+  .cekmece{position:fixed;inset:0;z-index:250;background:#0008;opacity:0;pointer-events:none;transition:opacity .3s}
+  .cekmece.acik{opacity:1;pointer-events:auto}
+  .cekmece-ic{position:absolute;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--kart);padding:28px 26px;overflow:auto;transform:translateX(100%);transition:transform .35s;display:flex;flex-direction:column;gap:18px}
+  .cekmece.acik .cekmece-ic{transform:none}
+  .cekmece h3{font-family:var(--serif);font-weight:400;font-size:2.2rem;color:var(--ana);line-height:1}
+  .cekmece .kapat{position:absolute;right:18px;top:18px;width:36px;height:36px;border-radius:50%;border:0;background:var(--zemin);cursor:pointer;font-size:1rem}
+  .sepet-satir{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--cizgi)}
+  .sepet-satir small{display:block;color:var(--soluk)}
+  .miktar{display:flex;align-items:center;gap:4px;border:1px solid var(--cizgi);border-radius:999px;padding:3px}
+  .miktar button{width:28px;height:28px;border-radius:50%;border:0;background:var(--zemin);cursor:pointer;font-size:1rem}
+  .miktar span{min-width:20px;text-align:center;font-weight:600}
+  .sekme{display:grid;grid-template-columns:1fr 1fr;background:var(--zemin);border-radius:999px;padding:4px}
+  .sekme label{text-align:center;padding:10px;border-radius:999px;cursor:pointer;font-weight:600;font-size:.9rem}
+  .sekme input{display:none}
+  .sekme label:has(input:checked){background:var(--ana);color:#fff}
+  .alan{display:grid;gap:6px;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soluk)}
+  .alan input,.alan textarea,.alan select{font:500 1rem var(--sans);color:var(--yazi);padding:13px 16px;border:1px solid var(--cizgi);border-radius:14px;background:#fff;outline:none;text-transform:none;letter-spacing:0;width:100%}
+  .alan input:focus,.alan textarea:focus{border-color:var(--ana)}
+  .toplam{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;margin-top:auto;padding-top:10px}
+  .toplam b{font-family:var(--serif);font-weight:400;font-size:2.2rem;color:var(--ana)}
+
+  /* ---------- Etkinlikler ---------- */
+  .etkinlikler{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:50px}
+  .etkinlik{background:var(--kart);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--cizgi)}
+  .etkinlik .zaman{display:inline-flex;align-self:flex-start;background:var(--vurgu);color:var(--yazi);font-weight:700;font-size:.8rem;padding:5px 12px;border-radius:999px}
+  .etkinlik h3{font-family:var(--serif);font-weight:400;font-size:1.9rem;line-height:1.05;color:var(--ana)}
+  .etkinlik p{color:var(--soluk);font-size:.95rem}
+  .etkinlik button{margin-top:auto;align-self:flex-start;background:none;border:0;border-bottom:1px solid currentColor;padding:3px 0;font:600 .9rem var(--sans);color:var(--ana);cursor:pointer}
+
+  /* ---------- Rezervasyon ---------- */
+  .rez{display:grid;grid-template-columns:.85fr 1.15fr;gap:20px}
+  @media(max-width:900px){.rez{grid-template-columns:1fr}}
+  .rez>*{min-width:0}
+  .rez-foto{border-radius:28px;background-size:cover;background-position:center;min-height:420px;position:relative;overflow:hidden;color:#fff;display:flex;align-items:flex-end;padding:34px}
+  .rez-foto::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,#000a)}
+  .rez-foto div{position:relative}
+  .rez-foto h2{color:#fff}
+  .rez-form{background:var(--kart);border-radius:28px;padding:36px;display:grid;gap:22px;--o-vurgu:var(--ana);--o-vurgu-yazi:#fff}
+  @media(max-width:600px){.rez-form{padding:24px}}
+  .rez-form>*,.rez-form .alan,.rez-form .alan>*{min-width:0}
+  .rez-form .ikili{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:520px){.rez-form .ikili{grid-template-columns:1fr}}
+  .sayac{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--cizgi);border-radius:14px;background:#fff;padding:6px}
+  .sayac button{width:40px;height:40px;border-radius:10px;border:0;background:var(--zemin);font-size:1.2rem;cursor:pointer;color:var(--yazi)}
+  .sayac b{font-size:1.05rem;color:var(--yazi);letter-spacing:0;text-transform:none}
+
+  /* ---------- SSS ---------- */
+  .sss-izgara{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+  @media(max-width:900px){.sss-izgara{grid-template-columns:1fr;gap:24px}}
+  .alan[hidden]{display:none}
+  .sss-izgara .o-sss summary{font-family:var(--serif);font-weight:400;font-size:1.45rem;color:var(--ana)}
+  .hero-rozet .o-durum{font-size:.8rem}
+
+/*ORTAK-CSS*/
+/* ===== ORTAK BİLEŞENLER (ortak/ortak.css) — araclar/ortak-ekle.py ile her siteye kopyalanır ===== */
+.o-gizli{display:none!important}
+/* Duyuru kartı (kampanya) */
+.o-bant{position:fixed;left:16px;bottom:16px;z-index:95;width:min(360px,calc(100% - 32px));background:#fff;color:#151515;border-radius:16px;padding:16px 44px 16px 16px;box-shadow:0 20px 50px -10px #0005;font-size:.9rem;line-height:1.45;display:flex;gap:12px;align-items:flex-start;transform:translateY(20px);opacity:0;transition:all .5s}
+.o-bant.goster{transform:none;opacity:1}
+.o-bant .o-bant-ikon{flex:none;width:38px;height:38px;border-radius:10px;background:var(--o-vurgu,#111);color:var(--o-vurgu-yazi,#fff);display:grid;place-items:center;font-size:1.1rem}
+.o-bant b{display:block;font-size:.95rem;margin-bottom:2px}
+.o-bant a{display:inline-block;margin-top:6px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.o-bant button{position:absolute;right:8px;top:8px;width:30px;height:30px;border:0;border-radius:50%;background:#f1f1f1;color:#333;font-size:1rem;cursor:pointer}
+@media(max-width:860px){body.o-cubuklu .o-bant{bottom:80px}}
+/* Pencere (modal) */
+.o-perde{position:fixed;inset:0;z-index:300;background:#0009;backdrop-filter:blur(4px);display:grid;place-items:end center;opacity:0;pointer-events:none;transition:opacity .25s}
+.o-perde.acik{opacity:1;pointer-events:auto}
+@media(min-width:640px){.o-perde{place-items:center}}
+.o-pencere{width:min(520px,100%);max-height:92vh;overflow:auto;background:#fff;color:#151515;border-radius:22px 22px 0 0;padding:26px 24px calc(24px + env(safe-area-inset-bottom));transform:translateY(30px);transition:transform .3s;font-size:.95rem}
+@media(min-width:640px){.o-pencere{border-radius:22px}}
+.o-perde.acik .o-pencere{transform:none}
+.o-pencere h3{font-size:1.25rem;font-weight:700;letter-spacing:-.02em;margin:0 0 4px;font-family:inherit}
+.o-pencere .o-alt{color:#6b6b6b;font-size:.88rem;margin:0 0 16px}
+.o-ozet{background:#f4f4f2;border-radius:12px;padding:14px 16px;font-size:.86rem;white-space:pre-wrap;max-height:180px;overflow:auto;margin-bottom:16px;color:#333;line-height:1.5}
+.o-kanallar{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.o-kanal{display:flex;align-items:center;gap:10px;padding:13px 14px;border-radius:12px;border:1px solid #0000001a;background:#fff;color:#151515;font-family:inherit;font-weight:600;font-size:.9rem;line-height:1.2;cursor:pointer;text-decoration:none;transition:background .2s,transform .2s}
+.o-kanal:hover{background:#f6f6f4;transform:translateY(-1px)}
+.o-kanal svg{width:20px;height:20px;flex:none}
+.o-kanal.o-ana{grid-column:1/-1;justify-content:center;background:#151515;color:#fff;border-color:#151515;padding:15px}
+.o-kanal.o-wa{background:#25d366;color:#fff;border-color:#25d366}
+.o-kanal.o-wa:hover{background:#20bd5a}
+.o-not{font-size:.78rem;color:#8a8a8a;margin-top:14px;text-align:center}
+.o-kapat{position:sticky;float:right;top:0;width:34px;height:34px;border-radius:50%;border:0;background:#f1f1f1;cursor:pointer;font-size:1.1rem;color:#333;margin:-8px -6px 0 0}
+.o-basari{text-align:center;padding:16px 0}
+.o-basari .o-tik{width:64px;height:64px;border-radius:50%;background:#e7f7ec;color:#17803d;display:grid;place-items:center;margin:0 auto 14px;font-size:2rem}
+/* Bildirim (toast) */
+.o-toast{position:fixed;left:50%;bottom:150px;transform:translate(-50%,20px);z-index:400;background:#151515;color:#fff;padding:12px 18px;border-radius:12px;font-size:.9rem;opacity:0;transition:all .3s;pointer-events:none;box-shadow:0 10px 30px #0004}
+.o-toast.goster{opacity:1;transform:translate(-50%,0)}
+/* Gün / saat seçici */
+.o-gunler{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
+.o-gun,.o-saat{flex:none;border:1px solid color-mix(in srgb,currentColor 22%,transparent);background:transparent;color:inherit;border-radius:12px;cursor:pointer;font:inherit;transition:all .15s}
+.o-gun{min-width:64px;padding:9px 8px;text-align:center;line-height:1.25}
+.o-gun small{display:block;font-size:.72rem;opacity:.65;text-transform:uppercase;letter-spacing:.05em}
+.o-gun b{font-size:1.1rem}
+.o-saatler{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px;margin-top:10px}
+.o-saat{padding:9px 4px;font-size:.9rem;font-variant-numeric:tabular-nums}
+.o-gun:disabled,.o-saat:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.o-gun.secili,.o-saat.secili{background:var(--o-vurgu,#111);color:var(--o-vurgu-yazi,#fff);border-color:var(--o-vurgu,#111)}
+.o-secici-bos{opacity:.7;font-size:.9rem;padding:10px 0}
+/* SSS */
+.o-sss details{border-bottom:1px solid color-mix(in srgb,currentColor 14%,transparent);padding:18px 0}
+.o-sss summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-weight:600;font-size:1.05rem}
+.o-sss summary::-webkit-details-marker{display:none}
+.o-sss summary::after{content:"+";font-size:1.4rem;line-height:1;transition:transform .3s;opacity:.6}
+.o-sss details[open] summary::after{transform:rotate(45deg)}
+.o-sss details p{margin-top:10px;opacity:.75;max-width:70ch}
+/* Mobil alt çubuk */
+.o-cubuk{position:fixed;left:0;right:0;bottom:0;z-index:90;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;color:#151515;box-shadow:0 -6px 24px #0002;padding-bottom:env(safe-area-inset-bottom)}
+.o-cubuk a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 9px;font-size:.74rem;font-weight:600;text-decoration:none;color:inherit}
+.o-cubuk a svg{width:22px;height:22px}
+.o-cubuk a.o-wa{color:#128c4a}
+@media(min-width:861px){.o-cubuk{display:none}}
+@media(max-width:860px){body.o-cubuklu{padding-bottom:64px}body.o-cubuklu .wa-yuzen{display:none}}
+/* Durum rozeti */
+.o-durum{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:.85rem}
+.o-durum::before{content:"";width:8px;height:8px;border-radius:50%;background:#e5484d}
+.o-durum.acik::before{background:#30a46c;box-shadow:0 0 0 4px #30a46c30}
+/* Paylaş butonu */
+.o-paylas{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid color-mix(in srgb,currentColor 25%,transparent);color:inherit;border-radius:999px;padding:8px 14px;font:inherit;font-size:.85rem;cursor:pointer}
+.o-paylas svg{width:16px;height:16px}
+/* ===== ORTAK SON ===== */
+/*ORTAK-CSS-SON*/
+
   /* QR'dan gelen ziyaretçi: sadece menü (adres sonuna ?menu eklenir) */
-  body.sadece-menu .hero,body.sadece-menu #onecikan,body.sadece-menu #galeri,body.sadece-menu #iletisim,body.sadece-menu nav a:not(.menu-link){display:none}
+  body.sadece-menu .hero,body.sadece-menu #onecikan,body.sadece-menu #galeri,body.sadece-menu #iletisim,body.sadece-menu #etkinlik,body.sadece-menu #rezervasyon,body.sadece-menu #sss,body.sadece-menu .o-cubuk,body.sadece-menu .o-bant,body.sadece-menu nav a:not(.menu-link){display:none}
   body.sadece-menu .menu-bolum{margin:14px 2%;}
 </style>
 </head>
@@ -153,7 +300,8 @@
     <a class="logo" href="./" data-alan="logoHtml"></a>
     <nav>
       <a class="menu-link" href="#menu">Menü</a>
-      <a href="#galeri">Galeri</a>
+      <a href="#etkinlik">Etkinlikler</a>
+      <a href="#rezervasyon">Rezervasyon</a>
       <a href="#iletisim">Ziyaret</a>
     </nav>
   </div>
@@ -167,13 +315,13 @@
       <p data-alan="aciklama"></p>
       <div class="butonlar">
         <a class="btn btn-ana" href="#menu">Menüyü Gör →</a>
-        <a class="btn btn-cizgi" data-wa="Merhaba, rezervasyon yapmak istiyorum.">Rezervasyon</a>
+        <a class="btn btn-cizgi" href="#rezervasyon">Masa Ayırt</a>
       </div>
     </div>
     <div class="hero-gorsel belir">
       <img id="heroFoto" alt="Kafe">
       <div class="hero-daire" data-alan="daireHtml"></div>
-      <div class="hero-rozet"><span>🕘</span><div><b data-alan="saatler"></b><small data-alan="semt"></small></div></div>
+      <div class="hero-rozet"><span>🕘</span><div><b class="saat-metni"></b><span class="o-durum" id="heroDurum"></span></div></div>
     </div>
   </div>
 </section>
@@ -188,9 +336,11 @@
 <section id="menu" class="menu-bolum">
   <div class="kap">
     <div class="menu-ust">
-      <div><span class="kas" style="color:#fff">QR Menü</span><h2>Menü</h2><p class="giris" id="menuAlt">Fiyatlara KDV dahildir.</p></div>
+      <div><span class="kas" style="color:#fff">QR Menü</span><h2>Menü</h2><p class="giris" id="menuAlt">Fiyatlara KDV dahildir. <b style="color:#fff">+</b> ile sepete ekleyip masanızdan ya da gel-al sipariş verebilirsiniz.</p></div>
       <input class="ara" id="ara" type="search" placeholder="Menüde ara… (örn: latte)">
     </div>
+    <div class="filtreler" id="filtreler"></div>
+    <div class="wifi" id="wifi"></div>
     <div class="kategoriler" id="kategoriler"></div>
     <div id="menuIcerik"></div>
   </div>
@@ -203,6 +353,40 @@
   </div>
 </section>
 
+<section id="etkinlik" style="padding-top:0">
+  <div class="kap">
+    <div class="ortala belir"><span class="kas">Etkinlikler</span><h2>Bu hafta <em>neler var?</em></h2><p class="giris">Canlı müzik, atölyeler ve özel günler. Yerinizi önceden ayırtın.</p></div>
+    <div class="etkinlikler belir" id="etkinlikListesi"></div>
+  </div>
+</section>
+
+<section id="rezervasyon" style="padding-top:0">
+  <div class="kap rez belir">
+    <div class="rez-foto" id="rezFoto"><div><span class="kas" style="color:#fff">Rezervasyon</span><h2>Masanız <em>hazır olsun.</em></h2><p style="opacity:.85;max-width:36ch">Kişi sayısını, gün ve saati seçin. Onayımızı WhatsApp ya da SMS ile iletelim.</p></div></div>
+    <form class="rez-form" id="rezForm" novalidate>
+      <div class="ikili">
+        <div class="alan">Kişi sayısı<div class="sayac"><button type="button" data-k="-1" aria-label="Azalt">−</button><b id="kisi">2 kişi</b><button type="button" data-k="1" aria-label="Arttır">+</button></div></div>
+        <div class="alan">Nerede?<div class="sekme"><label><input type="radio" name="alan" value="İçeride" checked>İçeride</label><label><input type="radio" name="alan" value="Bahçede">Bahçede</label></div></div>
+      </div>
+      <div class="alan">Gün ve saat<div id="rezSlot" style="color:var(--yazi);letter-spacing:0;text-transform:none;font-weight:500"></div></div>
+      <div class="ikili">
+        <label class="alan">Adınız<input name="ad" placeholder="Ad Soyad" autocomplete="name"></label>
+        <label class="alan">Telefon<input name="telefon" type="tel" placeholder="05xx xxx xx xx" autocomplete="tel"></label>
+      </div>
+      <label class="alan">Not (isteğe bağlı)<input name="not" id="rezNot" placeholder="Örn: doğum günü, bebek sandalyesi"></label>
+      <button class="btn btn-ana" type="submit" style="padding:18px">Rezervasyon Talebi Gönder →</button>
+    </form>
+  </div>
+</section>
+
+<section id="sss" style="padding-top:0">
+  <div class="kap sss-izgara">
+    <div class="belir"><span class="kas">SSS</span><h2>Sık <em>sorulanlar</em></h2><p class="giris">Başka bir sorunuz varsa bize yazın.</p>
+      <p style="margin-top:22px"><a class="btn btn-cizgi" data-wa="Merhaba, bir sorum var:">Soru Sor ↗</a></p></div>
+    <div class="belir" id="sssListesi"></div>
+  </div>
+</section>
+
 <section id="iletisim" style="padding-top:0">
   <div class="kap ziyaret belir">
     <div class="kart">
@@ -210,7 +394,7 @@
       <h2>Bir kahveye <em>bekleriz.</em></h2>
       <div class="bilgi">
         <div><small>Adres</small><span data-alan="adres"></span></div>
-        <div><small>Saatler</small><span data-alan="saatler"></span></div>
+        <div><small>Saatler</small><span class="saat-metni"></span></div>
         <div><small>Telefon</small><a data-tel><span data-alan="telefon"></span></a></div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
@@ -235,6 +419,253 @@
 
 <div class="lightbox" id="lightbox"><img alt=""></div>
 
+<div class="sepet-cubuk" id="sepetCubuk"><span class="adet" id="sepetAdet">0</span><span id="sepetToplam">0 ₺</span><button class="btn" id="sepetAc">Sepeti Gör →</button></div>
+<div class="cekmece" id="cekmece">
+  <div class="cekmece-ic">
+    <button class="kapat" id="cekmeceKapat" aria-label="Kapat">✕</button>
+    <h3>Siparişiniz</h3>
+    <div id="sepetListe"></div>
+    <div class="sekme"><label><input type="radio" name="tur" value="masa" checked>Masadayım</label><label><input type="radio" name="tur" value="gelal">Gel-al</label></div>
+    <label class="alan" id="masaAlan">Masa numarası<input id="masaNo" inputmode="numeric" placeholder="Örn: 7"></label>
+    <label class="alan" id="gelalAlan" hidden>Ne zaman alacaksınız?<select id="gelalSaat"></select></label>
+    <label class="alan">Adınız<input id="sipAd" placeholder="Ad" autocomplete="given-name"></label>
+    <label class="alan">Not<input id="sipNot" placeholder="Örn: latte yulaf sütüyle"></label>
+    <div class="toplam"><span>Toplam</span><b id="cekmeceToplam">0 ₺</b></div>
+    <button class="btn btn-ana" id="siparisGonder" style="padding:18px">Siparişi Gönder →</button>
+    <p style="font-size:.8rem;color:var(--soluk);text-align:center">Ödeme kasada ya da masada yapılır.</p>
+  </div>
+</div>
+
+<script id="ortak">/*ORTAK-JS*/
+/* ===== ORTAK BİLEŞENLER (ortak/ortak.js) — araclar/ortak-ekle.py ile her siteye kopyalanır =====
+   Kullanım: sayfadaki SITE nesnesini okur. window.O üzerinden çağrılır:
+   O.pencere({baslik, alt, mesaj, konu, takvim})  → WhatsApp / SMS / e-posta / ara / kopyala / takvime ekle
+   O.slotSecici(kutu, {saatler, sure, adim, gunSayisi, onSec}) → gün + saat seçici
+   O.sss(kutu, [{s, c}])  O.altCubuk()  O.duyuru()  O.paylas()  O.toast(metin)  O.acikMi(saatler)  O.jsonLd(tip)
+*/
+(function(){
+  const S = () => (typeof SITE !== "undefined" ? SITE : {}); // SITE sayfanın kendi betiğinde tanımlı
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const AYLAR = ["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"];
+  const GUN_KISA = ["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"];
+  const IKON = {
+    wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>',
+    sms:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>',
+    mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+    tel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+    kopya:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
+    takvim:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M12 14v4M10 16h4"/></svg>',
+    gonder:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4Z"/></svg>',
+    konum:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+    paylas:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>',
+  };
+
+  /* ---------- yardımcılar ---------- */
+  const dk = s => { const [h,m] = String(s).split(":").map(Number); return h*60 + (m||0); };
+  const ss = n => String(Math.floor(n/60)).padStart(2,"0") + ":" + String(n%60).padStart(2,"0");
+  const ayniGun = (a,b) => a.toDateString() === b.toDateString();
+  function gunSaati(saatler, tarih){ return (saatler||[]).find(x => x.gun === tarih.getDay()); }
+
+  function acikMi(saatler, simdi = new Date()){
+    const b = gunSaati(saatler, simdi);
+    const n = simdi.getHours()*60 + simdi.getMinutes();
+    if (!b || !b.acilis) return { acik:false, metin:"Bugün kapalı" };
+    let a = dk(b.acilis), k = dk(b.kapanis); if (k <= a) k += 1440; // gece yarısını geçen saatler
+    const acik = n >= a && n < k;
+    return { acik, metin: acik ? `Şu an açık · ${b.kapanis}'e kadar` : (n < a ? `Şu an kapalı · ${b.acilis}'de açılıyor` : "Şu an kapalı") };
+  }
+
+  /* ---------- bildirim ---------- */
+  let toastEl, toastZ;
+  function toast(m){
+    if (!toastEl){ toastEl = document.createElement("div"); toastEl.className = "o-toast"; toastEl.setAttribute("role","status"); document.body.appendChild(toastEl); }
+    toastEl.textContent = m; toastEl.classList.add("goster");
+    clearTimeout(toastZ); toastZ = setTimeout(() => toastEl.classList.remove("goster"), 2600);
+  }
+  async function kopyala(metin, bildirim = "Kopyalandı"){
+    try { await navigator.clipboard.writeText(metin); }
+    catch { const t = document.createElement("textarea"); t.value = metin; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+    toast(bildirim);
+  }
+
+  /* ---------- takvim (.ics) ---------- */
+  function ics({ baslik, baslangic, dakika = 30, konum = "", aciklama = "" }){
+    const f = d => `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}T${String(d.getHours()).padStart(2,"0")}${String(d.getMinutes()).padStart(2,"0")}00`;
+    const bit = new Date(baslangic.getTime() + dakika*60000);
+    const k = s => String(s).replace(/[\\,;]/g, m => "\\"+m).replace(/\n/g,"\\n");
+    const metin = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Studio Emre//TR","BEGIN:VEVENT",
+      `UID:${Date.now()}@site`, `DTSTAMP:${f(new Date())}`, `DTSTART:${f(baslangic)}`, `DTEND:${f(bit)}`,
+      `SUMMARY:${k(baslik)}`, `LOCATION:${k(konum)}`, `DESCRIPTION:${k(aciklama)}`,
+      "BEGIN:VALARM","TRIGGER:-PT1H","ACTION:DISPLAY","DESCRIPTION:Hatırlatma","END:VALARM",
+      "END:VEVENT","END:VCALENDAR"].join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([metin], { type:"text/calendar" }));
+    a.download = "randevu.ics"; document.body.appendChild(a); a.click(); a.remove();
+    toast("Takvim dosyası indirildi");
+  }
+
+  /* ---------- pencere (gönderim seçenekleri) ---------- */
+  let perde;
+  function kapat(){ if (perde){ perde.classList.remove("acik"); document.body.style.overflow = ""; } }
+  function pencere({ baslik = "Talebinizi gönderin", alt = "Size en uygun yolu seçin. Mesajınız hazır yazılı açılır.", mesaj = "", konu, takvim } = {}){
+    const s = S();
+    if (!perde){
+      perde = document.createElement("div"); perde.className = "o-perde";
+      perde.innerHTML = '<div class="o-pencere" role="dialog" aria-modal="true"></div>';
+      perde.addEventListener("click", e => { if (e.target === perde) kapat(); });
+      addEventListener("keydown", e => { if (e.key === "Escape") kapat(); });
+      document.body.appendChild(perde);
+    }
+    const kutu = perde.firstChild;
+    const m = encodeURIComponent(mesaj);
+    const konuM = encodeURIComponent(konu || `${s.ad || ""} — Talep`);
+    const tel = s.whatsapp ? "+" + s.whatsapp : "";
+    kutu.innerHTML = `
+      <button class="o-kapat" aria-label="Kapat">✕</button>
+      <h3>${esc(baslik)}</h3><p class="o-alt">${esc(alt)}</p>
+      <div class="o-ozet">${esc(mesaj)}</div>
+      <div class="o-kanallar">
+        ${s.formEposta ? `<button class="o-kanal o-ana" data-k="dogrudan">${IKON.gonder} Hemen Gönder</button>` : ""}
+        <a class="o-kanal o-wa ${s.formEposta ? "" : "o-ana"}" target="_blank" rel="noopener" href="https://wa.me/${s.whatsapp}?text=${m}">${IKON.wa} WhatsApp ile gönder</a>
+        <a class="o-kanal" href="sms:${tel}?&body=${m}">${IKON.sms} SMS</a>
+        ${s.eposta ? `<a class="o-kanal" href="mailto:${esc(s.eposta)}?subject=${konuM}&body=${m}">${IKON.mail} E-posta</a>` : ""}
+        <a class="o-kanal" href="tel:${tel}">${IKON.tel} Ara</a>
+        <button class="o-kanal" data-k="kopya">${IKON.kopya} Metni kopyala</button>
+        ${takvim ? `<button class="o-kanal" data-k="takvim">${IKON.takvim} Takvime ekle</button>` : ""}
+      </div>
+      <p class="o-not">Talebiniz işletme onayladığında kesinleşir.</p>`;
+    kutu.querySelector(".o-kapat").onclick = kapat;
+    kutu.querySelectorAll("[data-k]").forEach(b => b.onclick = async () => {
+      const k = b.dataset.k;
+      if (k === "kopya") kopyala(mesaj, "Mesaj kopyalandı");
+      if (k === "takvim") ics({ konum: s.adres || "", aciklama: mesaj, ...takvim });
+      if (k === "dogrudan"){
+        b.disabled = true; b.textContent = "Gönderiliyor…";
+        try {
+          const r = await fetch(`https://formsubmit.co/ajax/${s.formEposta}`, { method:"POST",
+            headers:{ "Content-Type":"application/json", Accept:"application/json" },
+            body: JSON.stringify({ _subject: konu || `${s.ad} — Yeni talep`, _template:"box", Mesaj: mesaj }) });
+          if (!r.ok) throw 0;
+          kutu.innerHTML = `<div class="o-basari"><div class="o-tik">✓</div><h3>Talebiniz iletildi</h3>
+            <p class="o-alt" style="margin-top:6px">En kısa sürede size dönüş yapacağız.</p>
+            ${takvim ? `<button class="o-kanal" style="margin:10px auto 0" data-k2="takvim">${IKON.takvim} Takvime ekle</button>` : ""}
+            <button class="o-kanal o-ana" style="margin-top:10px" data-k2="kapat">Tamam</button></div>`;
+          kutu.querySelector('[data-k2="kapat"]').onclick = kapat;
+          const t = kutu.querySelector('[data-k2="takvim"]'); if (t) t.onclick = () => ics({ konum: s.adres || "", aciklama: mesaj, ...takvim });
+        } catch { b.disabled = false; b.innerHTML = IKON.gonder + " Tekrar dene"; toast("Gönderilemedi, WhatsApp'ı deneyin"); }
+      }
+    });
+    requestAnimationFrame(() => { perde.classList.add("acik"); document.body.style.overflow = "hidden"; });
+  }
+
+  /* ---------- gün + saat seçici ---------- */
+  function slotSecici(kutu, ayar){
+    const o = Object.assign({ sure:30, adim:30, gunSayisi:14, tampon:30, onSec(){} }, ayar);
+    let secGun = null, secSaat = null;
+    kutu.innerHTML = '<div class="o-gunler" role="listbox" aria-label="Gün"></div><div class="o-saatler" role="listbox" aria-label="Saat"></div>';
+    const gunler = kutu.firstChild, saatler = kutu.lastChild;
+    const bugun = new Date(); bugun.setHours(0,0,0,0);
+    const liste = [...Array(o.gunSayisi)].map((_, i) => { const d = new Date(bugun); d.setDate(d.getDate()+i); return d; });
+
+    function slotlar(d){
+      const b = gunSaati(o.saatler, d); if (!b || !b.acilis) return [];
+      let a = dk(b.acilis), k = dk(b.kapanis); if (k <= a) k += 1440;
+      const simdi = new Date(), n = ayniGun(d, simdi) ? simdi.getHours()*60 + simdi.getMinutes() + o.tampon : -1;
+      const r = []; for (let t = a; t + o.sure <= k; t += o.adim) r.push({ saat: ss(t % 1440), gecti: t < n });
+      return r;
+    }
+    function gunleriCiz(){
+      gunler.innerHTML = liste.map((d, i) => {
+        const bos = !slotlar(d).some(x => !x.gecti);
+        const ad = i === 0 ? "Bugün" : i === 1 ? "Yarın" : GUN_KISA[d.getDay()];
+        return `<button type="button" class="o-gun ${secGun && ayniGun(d, secGun) ? "secili" : ""}" data-i="${i}" ${bos ? "disabled" : ""}><small>${ad}</small><b>${d.getDate()}</b> <small>${AYLAR[d.getMonth()]}</small></button>`;
+      }).join("");
+    }
+    function saatleriCiz(){
+      if (!secGun){ saatler.innerHTML = '<p class="o-secici-bos" style="grid-column:1/-1">Önce bir gün seçin.</p>'; return; }
+      const l = slotlar(secGun);
+      saatler.innerHTML = l.map(x => `<button type="button" class="o-saat ${x.saat === secSaat ? "secili" : ""}" data-s="${x.saat}" ${x.gecti ? "disabled" : ""}>${x.saat}</button>`).join("")
+        || '<p class="o-secici-bos" style="grid-column:1/-1">Bu gün için uygun saat yok.</p>';
+    }
+    function bildir(){
+      if (!secGun || !secSaat){ o.onSec(null); return; }
+      const t = new Date(secGun); const [h, m] = secSaat.split(":").map(Number); t.setHours(h, m);
+      o.onSec({ tarih: t, saat: secSaat, gunMetni: t.toLocaleDateString("tr-TR", { weekday:"long", day:"numeric", month:"long" }) });
+    }
+    gunler.addEventListener("click", e => { const b = e.target.closest(".o-gun"); if (!b || b.disabled) return;
+      secGun = liste[+b.dataset.i]; secSaat = null; gunleriCiz(); saatleriCiz(); bildir(); });
+    saatler.addEventListener("click", e => { const b = e.target.closest(".o-saat"); if (!b || b.disabled) return;
+      secSaat = b.dataset.s; saatleriCiz(); bildir(); });
+    const ilk = liste.find(d => slotlar(d).some(x => !x.gecti)); if (ilk) secGun = ilk;
+    gunleriCiz(); saatleriCiz();
+    return {
+      guncelle(yeni){ Object.assign(o, yeni);
+        const dustu = secSaat && secGun && !slotlar(secGun).some(x => x.saat === secSaat && !x.gecti);
+        if (dustu) secSaat = null;
+        gunleriCiz(); saatleriCiz(); if (dustu) bildir(); },
+      sifirla(){ secSaat = null; saatleriCiz(); bildir(); },
+    };
+  }
+
+  /* ---------- SSS ---------- */
+  function sss(kutu, liste){
+    kutu.classList.add("o-sss");
+    kutu.innerHTML = (liste||[]).map(x => `<details><summary>${esc(x.s)}</summary><p>${esc(x.c)}</p></details>`).join("");
+  }
+
+  /* ---------- mobil alt çubuk ---------- */
+  function altCubuk(){
+    const s = S(); const q = encodeURIComponent(s.haritaSorgu || s.adres || "");
+    const d = document.createElement("nav"); d.className = "o-cubuk"; d.setAttribute("aria-label","Hızlı iletişim");
+    d.innerHTML = `<a href="tel:+${s.whatsapp}">${IKON.tel}Ara</a>
+      <a class="o-wa" target="_blank" rel="noopener" href="https://wa.me/${s.whatsapp}?text=${encodeURIComponent("Merhaba, bilgi almak istiyorum.")}">${IKON.wa}WhatsApp</a>
+      <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${q}">${IKON.konum}Yol tarifi</a>`;
+    document.body.appendChild(d); document.body.classList.add("o-cubuklu");
+  }
+
+  /* ---------- kampanya / duyuru kartı ---------- */
+  function duyuru(){
+    const d = S().duyuru; if (!d || !d.metin) return;
+    const anahtar = "duyuru:" + d.metin.length + d.metin.slice(0, 20);
+    try { if (localStorage.getItem(anahtar)) return; } catch {}
+    const el = document.createElement("aside"); el.className = "o-bant";
+    el.innerHTML = `<div class="o-bant-ikon">${esc(d.ikon || "★")}</div><div>${d.baslik ? `<b>${esc(d.baslik)}</b>` : ""}${esc(d.metin)}
+      ${d.link ? `<br><a href="${esc(d.link)}">${esc(d.linkYazi || "Detaylar →")}</a>` : ""}</div><button aria-label="Kapat">✕</button>`;
+    const kapa = () => { el.classList.remove("goster"); setTimeout(() => el.remove(), 500); try { localStorage.setItem(anahtar, 1); } catch {} };
+    el.querySelector("button").onclick = kapa;
+    el.querySelector("a")?.addEventListener("click", kapa);
+    document.body.appendChild(el); setTimeout(() => el.classList.add("goster"), 2500);
+  }
+
+  /* ---------- paylaş ---------- */
+  async function paylas(){
+    const veri = { title: document.title, url: location.href.split("#")[0] };
+    if (navigator.share){ try { await navigator.share(veri); } catch {} }
+    else kopyala(veri.url, "Bağlantı kopyalandı");
+  }
+
+  /* ---------- arama motorları için işletme bilgisi + simge ---------- */
+  function jsonLd(tip = "LocalBusiness"){
+    const s = S();
+    const GUN = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+    const veri = { "@context":"https://schema.org", "@type":tip, name:s.ad, telephone:"+"+s.whatsapp,
+      address:s.adres, url:location.href.split("#")[0] };
+    if (Array.isArray(s.saatler)) veri.openingHoursSpecification = s.saatler.filter(x => x.acilis)
+      .map(x => ({ "@type":"OpeningHoursSpecification", dayOfWeek:GUN[x.gun], opens:x.acilis, closes:x.kapanis }));
+    const el = document.createElement("script"); el.type = "application/ld+json"; el.textContent = JSON.stringify(veri);
+    document.head.appendChild(el);
+  }
+  function favicon(harf, arka, yazi = "#fff"){
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="${arka}"/><text x="32" y="44" font-family="Georgia,serif" font-size="36" font-weight="700" text-anchor="middle" fill="${yazi}">${esc(harf)}</text></svg>`;
+    let l = document.querySelector("link[rel=icon]"); if (!l){ l = document.createElement("link"); l.rel = "icon"; document.head.appendChild(l); }
+    l.href = "data:image/svg+xml," + encodeURIComponent(svg);
+  }
+
+  window.O = { pencere, kapat, toast, kopyala, ics, slotSecici, sss, altCubuk, duyuru, paylas, jsonLd, favicon, acikMi, IKON, esc };
+})();
+/* ===== ORTAK SON ===== */
+/*ORTAK-JS-SON*/</script>
+
 <script>
 /* =========================================================
    MÜŞTERİYE GÖRE SADECE BU BÖLÜMÜ DEĞİŞTİRİN
@@ -253,7 +684,11 @@ const SITE = {
   semt: "Moda, Kadıköy",
   adres: "Örnek Cad. Demo Sk. No:5, Moda / İstanbul",
   haritaSorgu: "Moda Sahili, Kadıköy",
-  saatler: "Her gün 08:00 – 23:00",
+  eposta: "merhaba@ornek.com",
+  formEposta: "",   // doldurulursa "Hemen Gönder" butonu çıkar (talep doğrudan e-postaya gelir)
+  // gun: 0=Pazar ... 6=Cumartesi. Kapalı gün için acilis: null
+  saatler: [0,1,2,3,4,5,6].map(gun => ({ gun, acilis: "08:00", kapanis: "23:00" })),
+  wifi: { ad: "LimonAgaci_Misafir", sifre: "kahve2026" },   // istemiyorsanız: wifi: null
   renkler: { ana: "#2f5d46", vurgu: "#e0a83a" },
   paraBirimi: "₺",
 
@@ -283,11 +718,12 @@ const SITE = {
     ]},
     { kategori: "Kahvaltı", urunler: [
       { ad: "Serpme Kahvaltı (2 kişilik)", fiyat: 850, aciklama: "Pazar günleri 09:00–14:00" },
-      { ad: "Menemen", fiyat: 220 },
+      { ad: "Menemen", fiyat: 220, etiket: "Vejetaryen" },
+      { ad: "Acılı Kahvaltı Tabağı", fiyat: 280, etiket: "Acı" },
       { ad: "Avokadolu Tost", fiyat: 260, etiket: "Vegan" },
     ]},
     { kategori: "Tatlılar", urunler: [
-      { ad: "San Sebastian Cheesecake", fiyat: 210 },
+      { ad: "San Sebastian Cheesecake", fiyat: 210, etiket: "Glutensiz" },
       { ad: "Brownie", fiyat: 170, aciklama: "Dondurma ile" },
       { ad: "Limonlu Tart", fiyat: 180 },
     ]},
@@ -298,6 +734,24 @@ const SITE = {
     ]},
   ],
 
+  // Tekrarlayan etkinlikler (gun: 0=Pazar ... 6=Cumartesi). Tarih otomatik olarak bir sonraki o güne ayarlanır.
+  etkinlikler: [
+    { gun: 5, saat: "20:30", baslik: "Akustik Cuma", aciklama: "Bahçede canlı akustik müzik. Giriş ücretsiz, rezervasyon önerilir." },
+    { gun: 0, saat: "09:00", baslik: "Serpme Kahvaltı Günü", aciklama: "Pazar sabahları iki kişilik serpme kahvaltı. 09:00–14:00." },
+    { gun: 3, saat: "19:00", baslik: "Latte Art Atölyesi", aciklama: "Baristamızla süt köpürtme ve latte art. Kontenjan 8 kişi." },
+  ],
+
+  sss: [
+    { s: "Rezervasyon yaptırmam gerekiyor mu?", c: "Hafta içi genelde gerek yok. Hafta sonu ve etkinlik günleri için öneriyoruz." },
+    { s: "Evcil hayvan kabul ediyor musunuz?", c: "Evet! Bahçemiz evcil dostlarımıza açık, su kabı da bizden." },
+    { s: "Vegan / glutensiz seçenek var mı?", c: "Menüde etiketli ürünlerimiz var. Menünün üstündeki filtrelerle hızlıca görebilirsiniz." },
+    { s: "Kartla ödeme yapabilir miyim?", c: "Nakit, kredi kartı ve temassız ödeme kabul ediyoruz." },
+    { s: "Doğum günü / özel gün için yer ayırabilir misiniz?", c: "Elbette. Rezervasyon formunda not kısmına yazmanız yeterli, pastanızı da hazırlayabiliriz." },
+  ],
+
+  duyuru: { ikon: "☕", baslik: "Sabah fırsatı", metin: "Hafta içi 08:00–11:00 arası kahvaltı yanında filtre kahve bizden.", link: "#menu", linkYazi: "Menüye bak →" },
+
+  rezervasyonFoto: U("1559925393-8be0ec4767c8", 1000),
   // Galeri en iyi 5 fotoğrafla görünür
   galeri: [
     { baslik: "Bahçe", foto: U("1600093463592-8e36ae95ef56", 1100) },
@@ -317,7 +771,14 @@ const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const para=n=>isNaN(+n)?n:`${Number(n).toLocaleString("tr-TR")} ${SITE.paraBirimi}`;
 const waLink=m=>`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(m)}`;
-let aktifKategori="Tümü";
+let aktifKategori="Tümü", aktifFiltre=null;
+const sepet=new Map(); // ad -> {ad,fiyat,adet}
+const GUNLER=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+function saatMetni(){
+  const a=SITE.saatler.filter(x=>x.acilis);
+  if(a.length===7&&a.every(x=>x.acilis===a[0].acilis&&x.kapanis===a[0].kapanis)) return `Her gün ${a[0].acilis} – ${a[0].kapanis}`;
+  return a.map(x=>`${GUNLER[x.gun].slice(0,3)} ${x.acilis}–${x.kapanis}`).join(" · ");
+}
 
 function csvOku(metin){
   const satirlar=[]; let satir=[], hucre="", tirnak=false;
@@ -351,12 +812,13 @@ function menuCiz(){
   const html=SITE.menu
     .filter(g=>aktifKategori==="Tümü"||g.kategori===aktifKategori)
     .map(g=>{
-      const urunler=g.urunler.filter(u=>!q||(u.ad+" "+(u.aciklama||"")).toLocaleLowerCase("tr").includes(q));
+      const urunler=g.urunler.filter(u=>(!q||(u.ad+" "+(u.aciklama||"")).toLocaleLowerCase("tr").includes(q))&&(!aktifFiltre||u.etiket===aktifFiltre));
       if(!urunler.length) return "";
       return `<div class="menu-grup"><h3>${esc(g.kategori)}</h3><div class="urunler">${urunler.map(u=>`
-        <div class="urun"><div class="ust"><b>${esc(u.ad)}${u.etiket?`<span class="etiket">${esc(u.etiket)}</span>`:""}</b>
+        <div class="urun"><div><div class="ust"><b>${esc(u.ad)}${u.etiket?`<span class="etiket">${esc(u.etiket)}</span>`:""}</b>
         <span class="nokta"></span><span class="fiyat">${esc(para(u.fiyat))}</span></div>
-        ${u.aciklama?`<small>${esc(u.aciklama)}</small>`:""}</div>`).join("")}</div></div>`;
+        ${u.aciklama?`<small>${esc(u.aciklama)}</small>`:""}</div>
+        <button class="ekle ${sepet.has(u.ad)?"var":""}" data-ekle="${esc(u.ad)}" data-fiyat="${esc(u.fiyat)}" aria-label="${esc(u.ad)} sepete ekle">${sepet.has(u.ad)?sepet.get(u.ad).adet:"+"}</button></div>`).join("")}</div></div>`;
     }).join("");
   $("#menuIcerik").innerHTML=html||`<p class="bos">Aramanıza uygun ürün bulunamadı.</p>`;
 }
@@ -366,6 +828,64 @@ $("#kategoriler").addEventListener("click",e=>{
   aktifKategori=k; menuCiz();
 });
 $("#ara").addEventListener("input",menuCiz);
+function filtreCiz(){
+  const et=[...new Set(SITE.menu.flatMap(g=>g.urunler.map(u=>u.etiket).filter(Boolean)))];
+  $("#filtreler").innerHTML=et.map(e=>`<button class="${e===aktifFiltre?"aktif":""}" data-f="${esc(e)}">${esc(e)}</button>`).join("");
+}
+$("#filtreler").addEventListener("click",e=>{const f=e.target.dataset.f;if(!f)return;aktifFiltre=aktifFiltre===f?null:f;filtreCiz();menuCiz()});
+/* ---------- Sepet ---------- */
+function sepetCiz(){
+  let adet=0,top=0; sepet.forEach(x=>{adet+=x.adet;top+=x.adet*x.fiyat});
+  $("#sepetAdet").textContent=adet; $("#sepetToplam").textContent=para(top); $("#cekmeceToplam").textContent=para(top);
+  $("#sepetCubuk").classList.toggle("goster",adet>0);
+  $("#sepetListe").innerHTML=[...sepet.values()].map(x=>`<div class="sepet-satir"><div>${esc(x.ad)}<small>${esc(para(x.fiyat))}</small></div>
+    <div class="miktar"><button data-m="-1" data-ad="${esc(x.ad)}">−</button><span>${x.adet}</span><button data-m="1" data-ad="${esc(x.ad)}">+</button></div><b>${esc(para(x.adet*x.fiyat))}</b></div>`).join("")||'<p style="color:var(--soluk)">Sepetiniz boş.</p>';
+  menuCiz();
+}
+function sepeteEkle(ad,fiyat,d=1){
+  const x=sepet.get(ad)||{ad,fiyat:+fiyat,adet:0}; x.adet+=d;
+  x.adet>0?sepet.set(ad,x):sepet.delete(ad); sepetCiz();
+}
+$("#menuIcerik").addEventListener("click",e=>{const b=e.target.closest("[data-ekle]");if(!b)return;sepeteEkle(b.dataset.ekle,b.dataset.fiyat);O.toast(`${b.dataset.ekle} sepete eklendi`)});
+$("#sepetListe").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;const x=sepet.get(b.dataset.ad);sepeteEkle(x.ad,x.fiyat,+b.dataset.m)});
+const cekmece=a=>{$("#cekmece").classList.toggle("acik",a);document.body.style.overflow=a?"hidden":""};
+$("#sepetAc").onclick=()=>cekmece(true); $("#cekmeceKapat").onclick=()=>cekmece(false);
+$("#cekmece").addEventListener("click",e=>{if(e.target.id==="cekmece")cekmece(false)});
+$$("[name=tur]").forEach(r=>r.onchange=()=>{const m=$("[name=tur]:checked").value==="masa";$("#masaAlan").hidden=!m;$("#gelalAlan").hidden=m});
+function gelalSaatleri(){
+  const s=new Date(); const l=[]; for(let i=15;i<=120;i+=15){const t=new Date(s.getTime()+i*60000);l.push(`<option>${i} dk sonra (${t.toTimeString().slice(0,5)})</option>`)}
+  $("#gelalSaat").innerHTML=l.join("");
+}
+$("#siparisGonder").onclick=()=>{
+  if(!sepet.size) return O.toast("Sepetiniz boş");
+  const masa=$("[name=tur]:checked").value==="masa";
+  if(masa&&!$("#masaNo").value.trim()){O.toast("Lütfen masa numaranızı yazın");return $("#masaNo").focus()}
+  let top=0; const sat=[...sepet.values()].map(x=>{top+=x.adet*x.fiyat;return `• ${x.adet} x ${x.ad} — ${para(x.adet*x.fiyat)}`});
+  let m=`Merhaba, sipariş vermek istiyorum.\n\n${sat.join("\n")}\n\nToplam: ${para(top)}\n`+(masa?`Masa: ${$("#masaNo").value.trim()}`:`Gel-al: ${$("#gelalSaat").value}`);
+  if($("#sipAd").value.trim()) m+=`\nAd: ${$("#sipAd").value.trim()}`;
+  if($("#sipNot").value.trim()) m+=`\nNot: ${$("#sipNot").value.trim()}`;
+  cekmece(false); O.pencere({baslik:"Siparişinizi gönderin",mesaj:m,konu:"Yeni sipariş"});
+};
+/* ---------- Rezervasyon ---------- */
+let kisi=2, rezSlot=null;
+$$(".sayac button").forEach(b=>b.onclick=()=>{kisi=Math.min(20,Math.max(1,kisi+ +b.dataset.k));$("#kisi").textContent=`${kisi} kişi`});
+$("#rezForm").addEventListener("submit",e=>{
+  e.preventDefault(); const f=Object.fromEntries(new FormData(e.target));
+  if(!rezSlot) return O.toast("Lütfen gün ve saat seçin");
+  if(!f.ad.trim()){O.toast("Lütfen adınızı yazın");return e.target.ad.focus()}
+  let m=`Merhaba, rezervasyon yapmak istiyorum.\n\nAd: ${f.ad.trim()}`+(f.telefon.trim()?`\nTelefon: ${f.telefon.trim()}`:"")+
+    `\nKişi: ${kisi}\nYer: ${f.alan}\nTarih: ${rezSlot.gunMetni}\nSaat: ${rezSlot.saat}`+(f.not.trim()?`\nNot: ${f.not.trim()}`:"");
+  O.pencere({baslik:"Rezervasyon talebinizi gönderin",mesaj:m,konu:`Rezervasyon — ${f.ad.trim()}`,takvim:{baslik:`${SITE.ad} — ${kisi} kişi`,baslangic:rezSlot.tarih,dakika:90}});
+});
+function etkinlikCiz(){
+  const bugun=new Date();
+  $("#etkinlikListesi").innerHTML=SITE.etkinlikler.map(x=>{
+    const d=new Date(bugun); d.setDate(d.getDate()+((x.gun-d.getDay()+7)%7));
+    const t=d.toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long"});
+    return `<div class="etkinlik"><span class="zaman">${esc(t)} · ${esc(x.saat)}</span><h3>${esc(x.baslik)}</h3><p>${esc(x.aciklama)}</p>
+    <button data-etk="${esc(x.baslik)} (${esc(t)})">Yer ayırt →</button></div>`}).join("");
+  $$("[data-etk]").forEach(b=>b.onclick=()=>{$("#rezNot").value=b.dataset.etk;$("#rezervasyon").scrollIntoView({behavior:"smooth"})});
+}
 $("#galeriIcerik").addEventListener("click",e=>{
   const f=e.target.closest("figure"); if(!f) return;
   const g=SITE.galeri[f.dataset.i];
@@ -394,10 +914,20 @@ function baslat(){
   $("#qrKod").src=`https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=0&data=${encodeURIComponent(menuUrl)}`;
   if(new URLSearchParams(location.search).has("menu")) document.body.classList.add("sadece-menu");
 
-  menuCiz();
+  $$(".saat-metni").forEach(e=>e.textContent=saatMetni());
+  const dr=()=>{const d=O.acikMi(SITE.saatler);$("#heroDurum").textContent=d.metin;$("#heroDurum").classList.toggle("acik",d.acik)}; dr(); setInterval(dr,60000);
+  if(SITE.wifi){$("#wifi").innerHTML=`<span style="font-size:1.4rem">📶</span><div><small>Wi-Fi</small><b>${esc(SITE.wifi.ad)}</b></div><div><small>Şifre</small><b>${esc(SITE.wifi.sifre)}</b></div><button type="button">Şifreyi kopyala</button>`;
+    $("#wifi button").onclick=()=>O.kopyala(SITE.wifi.sifre,"Wi-Fi şifresi kopyalandı")} else $("#wifi").hidden=true;
+  const masa=new URLSearchParams(location.search).get("masa"); if(masa) $("#masaNo").value=masa;
+  $("#rezFoto").style.backgroundImage=`url("${SITE.rezervasyonFoto}")`;
+  O.slotSecici($("#rezSlot"),{saatler:SITE.saatler,sure:60,adim:30,onSec:x=>rezSlot=x});
+  etkinlikCiz(); gelalSaatleri(); setInterval(gelalSaatleri,60000);
+  O.sss($("#sssListesi"),SITE.sss);
+  O.duyuru(); O.altCubuk(); O.jsonLd("CafeOrCoffeeShop"); O.favicon(SITE.ad[0],SITE.renkler.ana);
+  filtreCiz(); sepetCiz();
   if(SITE.sheetCsv){
     fetch(SITE.sheetCsv).then(r=>r.text()).then(t=>{
-      const m=tablodanMenu(csvOku(t)); if(m.length){SITE.menu=m;menuCiz()}
+      const m=tablodanMenu(csvOku(t)); if(m.length){SITE.menu=m;filtreCiz();menuCiz()}
     }).catch(()=>{});
   }
 }
